@@ -5604,7 +5604,7 @@ code {
 .sch-tab.active { background: #fff; color: #1e40af; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
  
 /* Session type colours */
-.t-keynote, .t-plenary { --c: #d97706; --bg: #fff7ed; }
+.t-keynote, .t-plenary, .t-tech-talk  { --c: #d97706; --bg: #fff7ed; }
 .t-session  { --c: #1e40af; --bg: #fff; }
 .t-workshop { --c: #6b7280; --bg: #f3f4f6; }
 .t-tutorial { --c: #0d9488; --bg: #f0fdfa; }
