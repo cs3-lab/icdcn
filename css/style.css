@@ -356,6 +356,24 @@ header.scrolled   .mobile-menu { color: #1e293b; }
     transform: translateY(0);
 }
 
+.sponsors-container {
+    max-width: 1100px;   /* was 900px */
+}
+
+.sponsor-item.wide {
+    width: 320px;
+}
+
+.sponsor-item.wide .sponsor-logo {
+    width: 300px;        /* forces the logo up to this width */
+    max-width: 100%;     /* but never wider than its box on small screens */
+    max-height: 130px;
+}
+
+.sponsor-name {
+    text-align: center;  /* keeps the long MeitY name centred when it wraps to two lines */
+}
+
 /* Responsive */
 @media (max-width: 600px) {
     .sponsors-container {
