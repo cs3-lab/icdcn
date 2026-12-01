@@ -374,6 +374,10 @@ header.scrolled   .mobile-menu { color: #1e293b; }
     text-align: center;  /* keeps the long MeitY name centred when it wraps to two lines */
 }
 
+.sponsors-container + .sponsors-container {
+    margin-top: 2.5rem;   /* matches the gap inside a row */
+}
+
 /* Responsive */
 @media (max-width: 600px) {
     .sponsors-container {
