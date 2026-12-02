@@ -237,7 +237,19 @@
         const TEA   = ['break', 'Tea / Coffee Break'];
         const LUNCH = ['break', 'Lunch Break'];
         const S = (a, b) => [['session', 'Session ' + a], ['session', 'Session ' + b]];
- 
+        /* VENUES (placeholder). Fill in when decided, e.g. 'Session 1A': 'LHC – Room 101'.
+        An empty string shows nothing. You can also add other items by title,
+        e.g. 'NWDCN': 'LHC – Room 201' or 'Kaushik Chowdhury': 'Main Auditorium'. */
+        const VENUES = {
+            'Session 1A': '', 'Session 1B': '',
+            'Session 2A': '', 'Session 2B': '',
+            'Session 3A': '', 'Session 3B': '',
+            'Session 4A': '', 'Session 4B': '',
+            'Session 5: Best Paper': '',
+            'Session 6A': '', 'Session 6B': '',
+            'Session 7A': '', 'Session 7B': '',
+            'Session 8A': '', 'Session 8B': ''
+        };
         const DAYS = {
             1: [
                 ['08:30', '09:00', [['reg', 'Registration']]],
@@ -304,7 +316,7 @@
             ['1668','DynEST: Dynamic and Scalable Construction of Edge-Independent Spanning Trees','F'],
             ['7864','Improved Message Complexity for Fair Leader Election','F'],
             ['5694','DSim: A Modular Framework for Simulating and Evaluating Distributed Systems and Algorithms','F']]},
-        'Session 1B': { title: 'Edge AI, Sensing and Computing', /* chair: 'Alakesh Kalita, IIT (ISM) Dhanbad', */ papers: [
+        'Session 1B': { title: 'Edge AI, Sensing and Computing', chair: 'Alakesh Kalita, IIT (ISM) Dhanbad', papers: [
             ['4592','CokeSense: A Drift-Aware Conformal Soft Sensor for Coke-Quality Early Warning at the Industrial Edge','F'],
             ['6292','WASP: An Edge-AI Framework for Reliable Insect Pest Monitoring in Challenging Sensing and Communication Environments','F'],
             ['4873','How Much Sensing is Enough? Landslide Detection from Sparse and Noisy 3D Observations','S'],
@@ -379,8 +391,10 @@
                 (style ? ` style="${style}"` : '') + `>` +
                 (LABEL[t] ? `<small>${LABEL[t]}${style && note ? ' · ' + note : ''}</small>` : '') +
                 `<h4>${id ? `<a href="../workshops.html#${id}">${name}</a>` : name}</h4>` +
-                (!style && note ? `<span>${note}</span>` : '') +
-                (s ? `<span>${s.title}</span><em>View ${s.papers.length} papers</em>` : '') + `</div>`;
+                        (!style && note ? `<span>${note}</span>` : '') +
+                        (s ? `<span>${s.title}</span>` : '') +
+                        (VENUES[name] ? `<span class="sch-venue"><i class="fas fa-location-dot"></i> ${VENUES[name]}</span>` : '') +
+                        (s ? `<em>View ${s.papers.length} papers</em>` : '') + `</div>`;
         };
 
         // a list of items = a lane of back-to-back sessions (non-grid rows)
@@ -452,7 +466,9 @@
             const count = [full && full + ' full', short && short + ' short'].filter(Boolean).join(' · ');
             dlg.innerHTML =
                 `<div class="sch-dlg-head"><div><small>${when}</small><h3>${name}</h3><p>${s.title}</p>` +
+                (VENUES[name] ? `<p class="sch-venue"><i class="fas fa-location-dot"></i> ${VENUES[name]}</p>` : '') +
                 `<span class="sch-dlg-count">${count}</span></div>` +
+
                 `<button class="sch-dlg-x" aria-label="Close">&times;</button></div>` +
                 /* Session chairs hidden for now. To show them, uncomment the 'chair' lines in SESSIONS and this line:
                 (s.chair ? `<p class="sch-chair">Session Chair: ${s.chair}</p>` : '') + */
