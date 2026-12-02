@@ -311,8 +311,101 @@
                 ['17:00', '18:00', S('8A', '8B')]
             ]
         };
+
+        const AUTHORS = {
+            '1668': "Akanksha Dwivedi (IIT, Jodhpur), Subhanshu Gupta (IIT, Jodhpur) and Dip Sankar Banerjee (IIT, Jodhpur)",
+            '7864': "Nithin Salevemula (IIT, Madras) and Shreyas Pai (IIT, Madras)",
+            '5694': "Pappu Kumar (IIT, Madras), Radhakrishnan Ramachandran (IIT, Madras), Gokul Abinash J C (PSG College of Technology, Coimbatore) and John Augustine (IIT, Madras)",
+            '4592': "Parichay Bhattacharjee (NIT, Patna) and Ditipriya Sinha (NIT, Patna)",
+            '6292': "Rahim Hossain (Binghamton University), Aniruddha Rakshit (Binghamton University), Amir Esmaeili (Binghamton University), Brittney Edmiston (Binghamton University), Kyoung-Don Kang (Binghamton University), Dali Ismail (Binghamton University) and Jayson Boubin (Binghamton University)",
+            '4873': "Arijit Pal (Indian Institute of Engineering Science and Technology, Shibpur), Abhijit Mohanty (Indian Institute of Engineering Science and Technology, Shibpur), Dipanjyoti Paul (Indian Institute of Engineering Science and Technology, Shibpur), Basabdatta Palit (Indian Institute of Engineering Science and Technology, Shibpur), and Sandip Chakraborty (IIT, Kharagpur)",
+            '9856': "Oluwafeyisayo Oyeniyi (Oakland University) and Amartya Sen (Oakland University)",
+            '7509': "Prabhat Kumar Chand (IIT, Indore) and Anisur Rahaman Molla (Indian Statistical Institute, Kolkata)",
+            '8477': "Khaled Jawhar (Carleton University) and Evangelos Kranakis (Carleton University)",
+            '6778': "Joseph Briones (Arizona State University)",
+            '8466': "Rohit Kumar (SVNIT, Surat) and Joy Chandra Mukherjee (IIT, Bhubaneswar)",
+            '0004': "Ms. Afa (IIT (ISM), Dhanbad), Alakesh Kalita (IIT (ISM), Dhanbad) and Tamoghna Ojha (IIT (ISM), Dhanbad)",
+            '9837': "Anindita Sarkar (IIT (ISM), Dhanbad), Saket Tudu (IIT (ISM), Dhanbad) and Alakesh Kalita (IIT (ISM), Dhanbad)",
+            '5697': "Saket Tudu (IIT (ISM), Dhanbad), Anindita Sarkar (IIT (ISM), Dhanbad) and Alakesh Kalita (IIT (ISM), Dhanbad)",
+            '4251': "Leon Grasmeijer (Eindhoven University of Technology) and Habib Mostafaei (Eindhoven University of Technology)",
+            '7981': "Carl Petter Mørch-Reiersen (OsloMet - Oslo Metropolitan University) and Raju Shrestha (OsloMet - Oslo Metropolitan University)",
+            '0412': "G Vasantha Reddy (IIT, Guwahati), Ram Bansal (IIT, Guwahati), Krashna (IIT, Guwahati), Suvarthi Sarkar (IIT, Guwahati) and Aryabartta Sahu (IIT, Guwahati)",
+            '0494': "Suvarthi Sarkar (IIT, Guwahati), Saurav Gupta (IIT, Guwahati), Sanchay Baranwal (IIT, Guwahati), Aryabartta Sahu (IIT, Guwahati) and Sukumar Nandi (IIT, Guwahati)",
+            '4890': "Anurag Satpathy (Missouri University of Science and Technology), Arindam Khanda (Kennesaw State University), Chittaranjan Swain (ABV-IIITM, Gwalior) and Sajal K. Das (Missouri University of Science and Technology)",
+            '4651': "Pooja Desai (IIT, Dharwad) and Tamal Das (IIT, Dharwad)",
+            '1288': "Shubham Shubham (IIIT, Bangalore) and Meenakshi D'Souza (IIIT, Bangalore)",
+            '3555': "Nikolaos Kekatos (Clone Systems), Antonio Bruto Da Costa (Pure Silicon Solutions), Alexios Lekidis (University of Thessaly), Pabitra Mitra (IIT, Kharagpur), Hosein Nazarpour (Amazon) and Priyanka Sinha (Docyt)",
+            '0755': "Nikolaos Kekatos (Clone Systems), Priyanka Sinha (Docyt), Stylianos Basagiannis (International Hellenic University), Antonio Bruto Da Costa (Pure Silicon Solutions), Alexios Lekidis (University of Thessaly), Pabitra Mitra (IIT, Kharagpur) and Tom Nianios (Clone Systems)",
+            '4544': "Abhinandan Mandal (ABV-IIITM, Gwalior), Shilpi Kumari (IIT, BHU), Yashwant Singh Patel (ABV-IIITM, Gwalior) and Ajay Pratap (IIT, BHU)",
+            '4719': "Saurabh Kumar Mishra (IIT, BHU), Pushkar Kumar (Central University of South Bihar, Gaya) and Ajay Pratap (IIT, BHU)",
+            '9290': "Shivansh Mishra (IIIT, Guwahati), Nilotpal Chakraborty (IIIT, Guwahati) and Gourinath Banda (IIT, Indore)",
+            '4470': "Chryssis Georgiou (University of Cyprus), Sathya Peri (IIT, Hyderabad), Manaswini Piduguralla (IIT, Hyderabad) and Yashi Rastogi (IIT, Hyderabad)",
+            '9622': "Manish Kumar (IIT (ISM), Dhanbad), Anisur Rahaman Molla (Indian Statistical Institute, Kolkata), Debasish Pattanayak (IIT, Indore) and Subhajit Pramanick (University of Wroclaw, Poland)",
+            '9623': "Sumit Haldar (University of Kentucky), Melissa Cantor (Pennsylvania State University), Muhammad Abu Bakar Siddique (University of Kentucky) and Simone Silvestri (University of Kentucky)",
+            '4527': "Akhil Dev Mishra (MNNIT, Allahabad) and Mayank Pandey (MNNIT, Allahabad)",
+            '3693': "Raaghav Ravishankar (Michigan State University), Sandeep S Kulkarni (Michigan State University), Sathya Peri (IIT, Hyderabad), Gokarna Sharma (Kent State University), Manaswini Piduguralla (IIT, Hyderabad) and Yashi Rastogi (IIT, Hyderabad)",
+            '3656': "Rajarshi Bhose (Jadavpur University) and Chintan Kumar Mandal (Jadavpur University)",
+            '4616': "Amit Garu (University of Wyoming) and Duong Ngoc Nguyen (University of Wyoming)",
+            '7565': "Anil Kumar Chillara (SRM University, Amaravati) and Anand Agrawal (Singapore University of Technology and Design)",
+            '9691': "Chandrasekaran K (NITK, Surathkal) and Jeet Nilesh Desai (NITK, Surathkal)",
+            '6456': "Atanu Sarkar (NIT, Sikkim), Dibyajit Das Gupta (NIT, Sikkim), Sangram Ray (NIT, Sikkim) and Mahesh Chandra Govil (NIT, Sikkim)",
+            '7476': "Purv Patel (University of Illinois Chicago) and Ajay Kshemkalyani (University of Illinois Chicago)",
+            '9678': "Purv Patel (University of Illinois Chicago) and Ajay Kshemkalyani (University of Illinois Chicago)",
+            '6169': "Arnab Mallick (Centre For Development of Advanced Computing) and Indraveni Cenbolu (Centre For Development of Advanced Computing)",
+            '4641': "Susmita Mondal (IIT, Jodhpur), Ankit Kumar (IIT, Jodhpur) and Suchetana Chakraborty (IIT, Jodhpur)",
+            '2150': "Amit Singh (MNNIT, Allahabad) and Mayank Pandey (MNNIT, Allahabad)",
+            '4600': "N. Srujan Rathna Shalem (IIITDM, Kurnool) and Harsha Vasudev (IIITDM, Kurnool)",
+            '1833': "Bodhisattwa Baidya (Ramakrishna Mission Vidyamandira, Belur Math, Howrah), Gourab Das (IIIT, Dharwad) and Ayan Mondal (IIT, Indore)",
+            '4681': "Jyotirmoy Dutta (Indian Institute of Engineering Science and Technology, Shibpur), Dyuti Kole (Indian Institute of Engineering Science and Technology, Shibpur) and Jayasree Sengupta (IIIT, Allahabad)",
+            '1665': "Debjani Mallick (IIIT, Hyderabad), Ashok Kumar Das (IIIT, Hyderabad), Anusha Vangala (NIT, Warangal) and Shantanu Pal (Deakin University, Melbourne)",
+            '0659': "Ananya Mondal (IIT, Jodhpur), Osho Osho (IIT, Jodhpur) and Suchetana Chakraborty (IIT, Jodhpur)",
+            '3020': "Saunak Das (Indian Institute of Engineering Science &amp; Technology, Shibpur) and Shyamalendu Kandar (Indian Institute of Engineering Science &amp; Technology, Shibpur)",
+            '0640': "Chaitanya Reddy (IIT, Hyderabad), Khandava Kishan Bachala (IIT, Hyderabad), Panduranga Rao M V (IIT, Hyderabad) and Rakesh Venkat (IIT, Hyderabad)",
+            '0760': "Isha Isha (IIT, Mandi), Shweta Sharma (IIT, Mandi), Pushkar Kumar (IIT, Mandi), Praful Hambarde (IIT, Mandi) and Amit Shukla (IIT, Mandi)"
+        };
+
+        /* PRESENTING AUTHOR per paper. Type the name exactly as it appears in AUTHORS,*/
+        const PRESENTERS = {
+            '1668':'Akanksha Dwivedi', '7864':'Nithin Salevemula', '5694':'', '4592':'', '6292':'Jayson Boubin', '4873':'Sandip Chakraborty', '9856':'Amartya Sen',
+            '7509':'Anisur Rahaman Molla', '8477':'Khaled Jawhar', '6778':'Joseph Briones', '8466':'Rohit Kumar', '0004':'Alakesh Kalita', '9837':'Alakesh Kalita', '5697':'Alakesh Kalita',
+            '4251':'Habib Mostafaei', '7981':'Raju Shrestha', '0412':'Aryabartta Sahu', '0494':'Aryabartta Sahu', '4890':'Chittaranjan Swain', '4651':'Pooja Desai', '1288':'Shubham Shubham',
+            '3555':'Priyanka Sinha', '0755':'Priyanka Sinha', '4544':'', '4719':'Ajay Pratap', '9290':'Shivansh Mishra', '4470':'Sathya Peri', '9622':'Debasish Pattanayak',
+            '9623':'Sumit Haldar', '4527':'', '3693':'Sathya Peri', '3656':'Rajarshi Bhose', '4616':'Duong Ngoc Nguyen', '7565':'Anil Kumar Chillara', '9691':'Chandrasekaran K',
+            '6456':'Atanu Sarkar', '7476':'Ajay Kshemkalyani', '9678':'Ajay Kshemkalyani', '6169':'Arnab Mallick', '4641':'', '2150':'', '4600':'N. Srujan Rathna Shalem',
+            '1833':'Ayan Mondal', '4681':'Jayasree Sengupta', '1665':'Ashok Kumar Das', '0659':'', '3020':'Saunak Das', '0640':'Panduranga Rao M V', '0760':'Amit Shukla'
+        };
+        /* Splits "Name (Affiliation), Name (Affiliation) and Name (Affiliation)" into
+        [name, affiliation] pairs. It copes with brackets inside affiliations, e.g. "IIT (ISM), Dhanbad". */
+        const parseAuthors = s => {
+            const out = []; let depth = 0, name = '', aff = '';
+            for (const ch of s) {
+                if (ch === '(' && depth++ === 0) continue;
+                if (ch === ')' && --depth === 0) {
+                    out.push([name.replace(/^[\s,]*(and\s+)?/, '').trim(), aff.trim()]);
+                    name = aff = '';
+                    continue;
+                }
+                depth ? aff += ch : name += ch;
+            }
+            return out;
+        };
+
+        /* Merges neighbouring authors that share an affiliation, keeping the original order */
+        const authors = id => {
+            const pres = (PRESENTERS[id] || '').trim().toLowerCase();
+            const mark = n => n.toLowerCase() === pres
+                ? `<span class="sch-presenter" title="Presenting author">${n}</span>` : n;
+            const groups = [];
+            parseAuthors(AUTHORS[id] || '').forEach(([n, a]) => {
+                const last = groups[groups.length - 1];
+                last && last[1] === a ? last[0].push(n) : groups.push([[n], a]);
+            });
+            return groups.map(([n, a]) =>
+                `<span class="sch-au">${n.map(mark).join(', ')} <i>(${a})</i></span>`).join('');
+        };
+
         const SESSIONS = {
-        'Session 1A': { title: 'Distributed Graph Algorithms', /* chair: 'TBD', */ papers: [
+        'Session 1A': { title: 'Distributed Graph Algorithms', chair: 'TBD', papers: [
             ['1668','DynEST: Dynamic and Scalable Construction of Edge-Independent Spanning Trees','F'],
             ['7864','Improved Message Complexity for Fair Leader Election','F'],
             ['5694','DSim: A Modular Framework for Simulating and Evaluating Distributed Systems and Algorithms','F']]},
@@ -321,28 +414,28 @@
             ['6292','WASP: An Edge-AI Framework for Reliable Insect Pest Monitoring in Challenging Sensing and Communication Environments','F'],
             ['4873','How Much Sensing is Enough? Landslide Detection from Sparse and Noisy 3D Observations','S'],
             ['9856','A Scheduler Agnostic Framework for Edge-Cloud Task Offloading Using Counterfactual Explanation','F']]},
-        'Session 2A': { title: 'Mobile Agents', /* chair: 'TBD', */ papers: [
+        'Session 2A': { title: 'Mobile Agents', chair: 'TBD', papers: [
             ['7509','Mobile Agents Meet Message Passing: From Constant-Round Meetings to Faster Graph Computation','F'],
             ['8477','Capturing a Moving Target on Star Graphs by Two Communicating Mobile Agents','F'],
             ['6778','Two Cops Suffice on Every Bicyclic Underlying Graph','S']]},
-        'Session 2B': { title: 'Adaptive IoT and Wireless Sensor Networks', /* chair: 'Punyasha Chatterjee, Jadavpur University', */ papers: [
+        'Session 2B': { title: 'Adaptive IoT and Wireless Sensor Networks', chair: 'Punyasha Chatterjee, Jadavpur University', papers: [
             ['8466','An Approximation Algorithm for Distance-Bounded Data Gathering in Obstacle-Constrained Wireless Sensor Networks','F'],
             ['0004','Autonomous Traffic-Adaptive RAW Scheduling for IEEE 802.11ah IoT Networks','S'],
             ['9837','FLASH: Flexible Load-Adaptive Autonomous Cell Scheduling for 6TiSCH IoT Networks','S'],
             ['5697','A Non-cooperative Gaming Approach for Congestion Control in 6TiSCH IoT Networks','S'],
             ['4251','VEX: Memory-Efficient Programmable Packet Scheduling in eBPF','S']]},
-        'Session 3A': { title: 'Cloud and Edge Resource Management', /* chair: 'TBD', */ papers: [
+        'Session 3A': { title: 'Cloud and Edge Resource Management', chair: 'TBD', papers: [
             ['7981','RBF-DoW: Cost-Aware Detection and Mitigation of Serverless Denial-of-Wallet Attacks','F'],
             ['0412','Learning based Scalable Multi-Objective Scheduling of Workflows across UD-IaaS-FaaS Systems','S'],
             ['0494','TWICE: Tier-aWare Inter-intra Cycle Energy Planning for Hybrid-Green Edge Server','S']]},
-        'Session 3B': { title: 'Distributed Resource Management and Resilience', /* chair: 'Mayank Pandey, MNNIT', */ papers: [
+        'Session 3B': { title: 'Distributed Resource Management and Resilience', chair: 'Mayank Pandey, MNNIT', papers: [
             ['4890','W-TTC: Capacity-Aware Top Trading Cycles under Weak Preferences for Shared CPS Reassignment','F'],
             ['4651','Beyond Load Balancing: Ensuring Recovery Feasibility in Dynamic Multi-Controller Software Defined Networks','F']]},
-        'Session 4A': { title: 'Specification and Verification', /* chair: 'TBD', */ papers: [
+        'Session 4A': { title: 'Specification and Verification', chair: 'TBD', papers: [
             ['1288','Verifying Discovered Object-Centric Process Models of Distributed Cloud-Native Applications','F'],
             ['3555','Abstention Is Not Optional: Failure-Detector Requirements for Sound Distributed Runtime Verification','F'],
             ['0755','Mine Locally, Verify Globally: Exact Recovery, Compilation, and Distortion of Mined Temporal Rules','S']]},
-        'Session 4B': { title: 'Intelligent Mobility and Autonomous Systems', /* chair: 'Suchetana Chakraborty, IIT Jodhpur', */ papers: [
+        'Session 4B': { title: 'Intelligent Mobility and Autonomous Systems', chair: 'Suchetana Chakraborty, IIT Jodhpur', papers: [
             ['4544','An Adaptive Attention-Based Improved Double Deep Q-Network Approach for Robust and Energy-Aware Autonomous Mobile Robot Navigation in GNSS-Denied Environments','F'],
             ['4719','Delay and Pressure aware Perception-aligned Reinforcement Learning-based Traffic Signal Control Optimization','F'],
             ['9290','Priority-Based Scheduling with Two-Way Matching and V2G Integration for Autonomous Vehicle Charging Optimization','F']]},
@@ -351,29 +444,29 @@
             ['9622','Beyond the Boundary: Optimal Grid Dispersion by Spread, Reverse, and Collect','F'],
             ['9623','An IoT-Enabled Temporal Attention Framework for Lead-Time-Aware Calf Diarrhea Forecasting','F'],
             ['4527','Characterising Per-Slice UPF Forwarding Delay in Containerised 5G Core Networks: A Kernel-Level Measurement Study','F']]},
-        'Session 6A': { title: 'Concurrency, Consistency, and Self-Stabilization', /* chair: 'TBD', */ papers: [
+        'Session 6A': { title: 'Concurrency, Consistency, and Self-Stabilization', chair: 'TBD', papers: [
             ['3693','Domain Extension of Lock-Freedom and Wait-Freedom for Group Computations','F'],
             ['3656','Measured-Divergence Coordination for Mobile Swarms: A PACELC Analysis of CRDT Replication versus Linearizable Agreement','S'],
             ['4616','Efficient Heuristics and Machine Learning Approach for Fault Characterization in Distributed Self-Stabilizing Programs','S']]},
-        'Session 6B': { title: 'Security, Privacy and Trustworthy Learning', /* chair: 'Jayasree Sengupta, IIIT Allahabad', */ papers: [
+        'Session 6B': { title: 'Security, Privacy and Trustworthy Learning', chair: 'Jayasree Sengupta, IIIT Allahabad', papers: [
             ['7565','XSU-Shield: Efficient Server-Side Class-Level Unlearning for Right-to-be-Forgotten Compliance in Split Learning','F'],
             ['9691','A Privacy-Preserving Federated Deep Learning Framework for Multiclass IoT Intrusion Detection','S'],
             ['6456','AEgiS: An Efficient and Secure Vehicular Named Data Network using Certificateless Signature Scheme and Edge Computing','F']]},
-        'Session 7A': { title: 'Byzantine Fault Tolerance and Distributed Ledgers', /* chair: 'TBD', */ papers: [
+        'Session 7A': { title: 'Byzantine Fault Tolerance and Distributed Ledgers', chair: 'TBD', papers: [
             ['7476','Scalable Fault-Tolerant Causal Delivery of Unicast Messages','F'],
             ['9678','An O(1)-Message Space Overhead Byzantine-Tolerant Causal Broadcast Algorithm','F'],
             ['6169','When Can Stateless Recovery Defeat Byzantine Quorum Safety? A Tight Normal Form for Single-Step BFT','S'],
             ['4641','LAPS: A Level-Aware Parent Selection Strategy for Bounded-Overhead Tip Management in DAG-based IOTA 2.0','S']]},
-        'Session 7B': { title: 'Secure and Observable Networked Systems', /* chair: 'Sougata Sen, BITS Pilani Goa', */ papers: [
+        'Session 7B': { title: 'Secure and Observable Networked Systems', chair: 'Sougata Sen, BITS Pilani Goa', papers: [
             ['2150','DET-INT: Hysteresis-Based Event-Triggered In-Band Network Telemetry with Bounded and Stable Overhead','F'],
             ['4600','CLEAR: Claim-Level Evidence-Aware Reconstruction for Cross-Layer Cloud-Native Incidents','F'],
             ['1833','Beyond Encryption: Quantum-Resilient Semantic Deniability Against Intent Leakage in 6G UAV Networks','F'],
             ['4681','Mind the Window: Transport-Layer Implications of Post-Quantum TLS 1.3 across Heterogeneous Access Networks','S'],
             ['1665','Privacy-Preserving Authenticated Data Processing and Retrieval Framework for Hybrid Cloud-Chain Healthcare Digital Twins','S']]},
-        'Session 8A': { title: 'Privacy and Security', /* chair: 'TBD', */ papers: [
+        'Session 8A': { title: 'Privacy and Security', chair: 'TBD', papers: [
             ['0659','FedForget: A Multi-Granularity Federated Unlearning Framework for Human Activity Recognition','F'],
             ['3020','PLACE-MPC: Secure Multiparty Computation for Competing-Risk Inference and Priority-Aware Emergency-Power Allocation at 5G Base Stations During Grid Outages','S']]},
-        'Session 8B': { title: 'Quantum Networking and QKD', /* chair: 'Ashok Kumar Das, IIIT Hyderabad', */ papers: [
+        'Session 8B': { title: 'Quantum Networking and QKD', chair: 'Ashok Kumar Das, IIIT Hyderabad', papers: [
             ['0640','Qubit Allocation and Swap Order Strategies for Quantum Repeater Paths','F'],
             ['0760','FedQKD: Federated Learning for Distributed Attack Detection in Quantum Key Distribution Networks','F']]},
         
@@ -384,17 +477,42 @@
         const mins = t => { const [h, m] = t.split(':'); return h * 60 + +m; };
 
         // style is only passed for time-proportional (grid) rows
+        // const item = ([t, name, note, id], style) => {
+        //     const s = SESSIONS[name];
+        //     return `<div class="sch-item t-${t}${s ? ' clickable' : ''}"` +
+        //         (s ? ` data-session="${name}" role="button" tabindex="0"` : '') +
+        //         (style ? ` style="${style}"` : '') + `>` +
+        //         (LABEL[t] ? `<small>${LABEL[t]}${style && note ? ' · ' + note : ''}</small>` : '') +
+        //         `<h4>${id ? `<a href="../workshops.html#${id}">${name}</a>` : name}</h4>` +
+        //                 (!style && note ? `<span>${note}</span>` : '') +
+        //                 (s ? `<span>${s.title}</span>` : '') +
+        //                 (VENUES[name] ? `<span class="sch-venue"><i class="fas fa-location-dot"></i> ${VENUES[name]}</span>` : '') +
+        //                 (s ? `<em>View ${s.papers.length} papers</em>` : '') + `</div>`;
+        // };
+
         const item = ([t, name, note, id], style) => {
             const s = SESSIONS[name];
+            const paperCount = s ? s.papers.length : 0;
+            const paperIds = s
+                ? s.papers.map(p => p[0]).join('; ')
+                : '';
             return `<div class="sch-item t-${t}${s ? ' clickable' : ''}"` +
                 (s ? ` data-session="${name}" role="button" tabindex="0"` : '') +
                 (style ? ` style="${style}"` : '') + `>` +
                 (LABEL[t] ? `<small>${LABEL[t]}${style && note ? ' · ' + note : ''}</small>` : '') +
                 `<h4>${id ? `<a href="../workshops.html#${id}">${name}</a>` : name}</h4>` +
-                        (!style && note ? `<span>${note}</span>` : '') +
-                        (s ? `<span>${s.title}</span>` : '') +
-                        (VENUES[name] ? `<span class="sch-venue"><i class="fas fa-location-dot"></i> ${VENUES[name]}</span>` : '') +
-                        (s ? `<em>View ${s.papers.length} papers</em>` : '') + `</div>`;
+                (!style && note ? `<span>${note}</span>` : '') +
+                (s ? `<span>${s.title}</span>` : '') +
+                (s ? `
+                    <div class="sch-paper-info">
+                        <span class="sch-paper-ids">
+                            Paper IDs: ${paperIds}
+                        </span>
+                    </div>
+                ` : '') +
+                (VENUES[name] ? `<span class="sch-venue"><i class="fas fa-location-dot"></i> ${VENUES[name]}</span>` : '') +
+                (s ? `<em>View ${paperCount} papers</em>` : '') +
+                `</div>`;
         };
 
         // a list of items = a lane of back-to-back sessions (non-grid rows)
@@ -470,11 +588,14 @@
                 `<span class="sch-dlg-count">${count}</span></div>` +
 
                 `<button class="sch-dlg-x" aria-label="Close">&times;</button></div>` +
-                /* Session chairs hidden for now. To show them, uncomment the 'chair' lines in SESSIONS and this line:
-                (s.chair ? `<p class="sch-chair">Session Chair: ${s.chair}</p>` : '') + */
+                /* Session chairs hidden for now. To show them, uncomment the 'chair' lines in SESSIONS and this line:*/
+                (s.chair ? `<p class="sch-chair">Session Chair: ${s.chair}</p>` : '') + 
+                (s.papers.some(p => PRESENTERS[p[0]]) ? `<p class="sch-pres-note"><span class="sch-presenter">Highlighted</span> indicates presenting author</p>` : '') +
                 `<ol class="sch-papers">` + s.papers.map(([id, title, k]) =>
-                    `<li><span class="sch-tag ${k === 'F' ? 'full' : 'short'}">${k === 'F' ? 'Full' : 'Short'}</span>` +
-                    `<div><b>${title}</b><small>Paper #${id}</small></div></li>`).join('') + `</ol>`;
+                `<li><span class="sch-tag ${k === 'F' ? 'full' : 'short'}">${k === 'F' ? 'Full' : 'Short'}</span>` +
+                `<div><b>${title}</b>` +
+                (AUTHORS[id] ? `<span class="sch-authors">${authors(id)}</span>` : '') +
+                `<small>Paper #${id}</small></div></li>`).join('') + `</ol>`;
             dlg.showModal();
         };
 
