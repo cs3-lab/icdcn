@@ -5719,3 +5719,9 @@ body:has(.sch-dialog[open]) { overflow: hidden; }
     .sch-dialog[open], .sch-dialog.closing,
     .sch-dialog[open]::backdrop, .sch-dialog.closing::backdrop { animation: none; }
 }
+
+/* venue line on schedule cards and in the popup */
+.sch-item .sch-venue { color: #1e40af; font-weight: 500; }
+.sch-dlg-head .sch-venue { font-size: .82rem; margin-top: .35rem; opacity: .9; }
+.sch-item .sch-venue i,
+.sch-dlg-head .sch-venue i { margin-right: .35rem; font-size: .7rem; }
