@@ -3305,6 +3305,81 @@ code {
     color: #1e40af;
 }
 
+
+/* ===== CANCELLED WORKSHOP ===== */
+.workshop-card.cancelled {
+    background: #f8fafc;
+    border-color: #fecaca;
+    opacity: 0.85;
+    position: relative;
+}
+
+.workshop-card.cancelled:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: #fecaca;
+}
+
+.workshop-card.cancelled .workshop-card-left {
+    background: linear-gradient(160deg, #475569 0%, #64748b 100%);
+}
+
+.workshop-card.cancelled .workshop-acronym-badge {
+    color: #e2e8f0;
+}
+
+.workshop-card.cancelled .workshop-title {
+    color: #64748b;
+    text-decoration: line-through;
+    text-decoration-color: #94a3b8;
+}
+
+.workshop-cancelled-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: fit-content;
+    padding: 0.4rem 0.75rem;
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.workshop-card.cancelled .workshop-organizers-label {
+    color: #64748b;
+}
+
+.workshop-card.cancelled .organizer-name {
+    color: #475569;
+}
+
+.workshop-card.cancelled .organizer-affil {
+    color: #94a3b8;
+}
+
+.workshop-cancelled-note {
+    font-size: 0.8rem;
+    color: #991b1b;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.workshop-card.cancelled .workshop-card-action {
+    border-left-color: #e2e8f0;
+}
+
+@media (max-width: 768px) {
+    .workshop-card.cancelled .workshop-card-action {
+        border-top-color: #fecaca;
+    }
+}
+
+
 /* =============================================================
    REGISTRATION PAGE
    ============================================================= */
