@@ -5767,6 +5767,14 @@ body:has(.sch-dialog[open]) { overflow: hidden; }
     overflow-wrap: anywhere;
 }
 
+.sch-downloads { display: flex; gap: .6rem; flex-wrap: wrap; }
+.sch-pdf:hover { background: #dbeafe; border-color: #93c5fd; }
+
+@media (max-width: 600px) {
+    .sch-downloads { width: 100%; }
+    .sch-pdf { flex: 1 1 100%; justify-content: center; }
+}
+
 /* =============================================================
    TUTORIALS PAGE
    ============================================================= */
