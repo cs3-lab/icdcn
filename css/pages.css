@@ -5766,3 +5766,43 @@ body:has(.sch-dialog[open]) { overflow: hidden; }
     letter-spacing: 0.2px;
     overflow-wrap: anywhere;
 }
+
+/* =============================================================
+   TUTORIALS PAGE
+   ============================================================= */
+.tut-container { max-width: 900px; }
+
+.tut-jump { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.tut-jump a { font-size: .82rem; font-weight: 500; color: #1e40af; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 50px; padding: .4rem 1rem; text-decoration: none; transition: background .2s ease; }
+.tut-jump a:hover { background: #dbeafe; }
+
+.tut-card { border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; background: #fff; margin-bottom: 2.5rem; scroll-margin-top: 100px; }
+.tut-head { background: linear-gradient(135deg, #1e40af, #1d4ed8); color: #fff; padding: 1.4rem 1.75rem; }
+.tut-meta { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem; }
+.tut-meta span { font-size: .75rem; font-weight: 500; background: rgba(255,255,255,.18); border-radius: 50px; padding: .2rem .75rem; }
+.tut-meta i { margin-right: .3rem; font-size: .68rem; }
+.tut-head h2 { font-size: 1.35rem; font-weight: 600; line-height: 1.35; margin: 0; }
+
+.tut-body { padding: 1.5rem 1.75rem 1.75rem; }
+.tut-label { font-size: .95rem; font-weight: 600; color: #1e40af; margin: 0 0 .5rem; }
+.tut-body > p { font-size: .92rem; color: #4b5563; line-height: 1.85; margin: 0 0 1.5rem; }
+.tut-body > p.tut-tba { margin: 0; color: #9ca3af; font-style: italic; }
+
+.tut-speakers { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.tut-speaker { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.1rem 1.2rem; }
+.tut-sp-head { display: flex; align-items: center; gap: .85rem; margin-bottom: .8rem; }
+.tut-avatar { position: relative; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #1e40af, #3b82f6); color: #fff; font-weight: 600; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+.tut-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tut-sp-head h4 { font-size: .95rem; font-weight: 600; color: #111827; margin: 0; }
+.tut-sp-head span { font-size: .78rem; color: #6b7280; }
+.tut-speaker > p { font-size: .82rem; color: #4b5563; line-height: 1.7; margin: 0 0 .6rem; }
+.tut-speaker > p:last-child { margin-bottom: 0; }
+
+.keynote-intro a { color: #1e40af; text-decoration: none; border-bottom: 1px solid #bfdbfe; transition: color .2s ease, border-color .2s ease; }
+.keynote-intro a:hover { color: #1d4ed8; border-bottom-color: #1d4ed8; }
+
+@media (max-width: 768px) {
+    .tut-speakers { grid-template-columns: 1fr; }
+    .tut-head, .tut-body { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .tut-head h2 { font-size: 1.15rem; }
+}

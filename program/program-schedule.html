@@ -42,6 +42,7 @@
                     </a>
                     <ul class="dropdown-menu">
                         <li><a href="keynote.html">Keynote Speakers</a></li>
+                        <li><a href="tutorials.html">Tutorials</a></li>
                         <li><a href="accepted-paper.html">Accepted Papers</a></li>
                         <li><a href="program-schedule.html" class="active-link">Program Schedule</a></li>
                     </ul>
@@ -55,18 +56,6 @@
                         <li><a href="../workshop-submission-instruction.html">Workshops Submission Instructions</a></li>
                     </ul>
                 </li>
-
-                <!-- <li class="dropdown">
-                    <a href="#" class="dropdown-toggle">
-                        Program <i class="fas fa-chevron-down"></i>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li><a href="#">Speakers</a></li>
-                        <li><a href="#">Tutorials</a></li>
-                        <li><a href="#">Accepted Papers</a></li>
-                        <li><a href="#">Program Schedule</a></li>
-                    </ul>
-                </li> -->
 
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle">
@@ -258,7 +247,7 @@
                     [['workshop', 'DAB-SN', '09:00 – 10:00', 'dabsn'],
                      ['workshop', 'MLBSS / SecDLT', '10:00 – 11:00', 'mlbss']]]],
                 ['11:00', '11:30', [TEA]],
-                ['11:30', '13:00', [['tutorial', 'Tutorial']]],
+                ['11:30', '13:00', [['tutorial', 'Tutorial', 'Supervised Distributed Computing with a Byzantine Majority', 'tutorial-day-1']]], 
                 ['13:00', '14:00', [LUNCH]],
                 ['14:00', '15:00', [['keynote', 'Kaushik Chowdhury', 'Ernest Cockrell, Jr. Memorial Chair in Engineering']]],
                 ['15:00', '16:30', [
@@ -304,7 +293,7 @@
                 ['09:00', '10:00', [['plenary', 'Gopal Pandurangan']]],
                 ['10:00', '11:00', S('6A', '6B')],
                 ['11:00', '11:30', [TEA]],
-                ['11:30', '13:00', [['tutorial', 'Tutorial']]],
+                ['11:30', '13:00', [['tutorial', 'Tutorial', 'The DPU Redefined for AI: Hands on Programmable Infrastructure with Marvell OCTEON DPUs and 100G NICs on a Live Campus Datacenter', 'tutorial-day-4']]],
                 ['13:00', '14:00', [LUNCH]],
                 ['14:00', '16:30', S('7A', '7B')],
                 ['16:30', '17:00', [TEA]],
@@ -500,7 +489,8 @@
                 (s ? ` data-session="${name}" role="button" tabindex="0"` : '') +
                 (style ? ` style="${style}"` : '') + `>` +
                 (LABEL[t] ? `<small>${LABEL[t]}${style && note ? ' · ' + note : ''}</small>` : '') +
-                `<h4>${id ? `<a href="../workshops.html#${id}">${name}</a>` : name}</h4>` +
+                // `<h4>${id ? `<a href="../workshops.html#${id}">${name}</a>` : name}</h4>` +
+                `<h4>${id ? `<a href="${id.startsWith('tutorial') ? 'tutorials.html' : '../workshops.html'}#${id}">${name}</a>` : name}</h4>` +
                 (!style && note ? `<span>${note}</span>` : '') +
                 (s ? `<span>${s.title}</span>` : '') +
                 (s ? `
