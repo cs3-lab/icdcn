@@ -43,6 +43,7 @@
                     <ul class="dropdown-menu">
                         <li><a href="keynote.html">Keynote Speakers</a></li>
                         <li><a href="tutorials.html">Tutorials</a></li>
+                        <li><a href="panel-discussion.html">Panel Discussion</a></li>
                         <li><a href="accepted-paper.html">Accepted Papers</a></li>
                         <li><a href="program-schedule.html" class="active-link">Program Schedule</a></li>
                     </ul>
@@ -276,7 +277,7 @@
                 ['14:00', '15:00', [['poster', 'Poster / Demo / Doctoral Symposium']]],
                 ['15:00', '16:30', S('2A', '2B')],
                 ['16:30', '17:00', [TEA]],
-                ['17:00', '18:00', [['panel', 'Panel']]],
+                ['17:00', '18:00', [['panel', 'Panel','Research and Education in the Time of GenAI']]],
                 ['18:00', '18:30', [['tech-talk', 'Tech Talk']]],
                 ['18:30', '19:30', [['meeting', 'SC / OC Meeting']]],
                 ['19:30', '21:00', [['social', 'Welcome Dinner']]]
@@ -288,7 +289,7 @@
                 ['11:30', '12:45', S('4A', '4B')],
                 ['12:45', '13:45', [LUNCH]],
                 ['13:45', '15:30', [['best', 'Session 5: Best Paper Candidates']]],
-                ['15:30', '16:30', [['panel', 'Panel']]],
+                ['15:30', '16:30', [['panel', 'Panel', 'Research and Education in the Time of GenAI', 'genai']]],
                 ['16:30', '17:00', [TEA]],
                 ['17:00', '18:00', [['plenary', 'Shivkumar Kalyanaraman', 'CEO, ANRF']]],
                 ['18:00', '19:00', [['meeting', 'Town Hall']]],
@@ -359,6 +360,19 @@
             '0760': "Isha Isha (IIT, Mandi), Shweta Sharma (IIT, Mandi), Pushkar Kumar (IIT, Mandi), Praful Hambarde (IIT, Mandi) and Amit Shukla (IIT, Mandi)"
         };
 
+         const PANELS = {
+            genai: {
+                title: 'Research and Education in the Time of GenAI',
+                page: 'panel-discussion.html',
+                members: [   // [name, affiliation, role, photo file]
+                    ['Prasant Misra', 'TCS Research', 'Moderator', 'Prasant.webp'],
+                    ["Meenakshi D'Souza", 'IIIT Bangalore', '', 'Meenakshi.webp'],
+                    ['Yogesh Simmhan', 'IISc Bangalore', '', 'simmhan.webp'],
+                    ['Abel M. Kamaluddin', 'Marvell Technologies', '', 'Abed Mohammad.webp'],
+                    ['Kaushik Chowdhury', 'The University of Texas at Austin', '', 'Chowdhury-Kaushik.webp']
+                ]
+            }
+        };
         /* PRESENTING AUTHOR per paper. Type the name exactly as it appears in AUTHORS,*/
         const PRESENTERS = {
             '1668':'Akanksha Dwivedi', '7864':'Nithin Salevemula', '5694':'', '4592':'', '6292':'Jayson Boubin', '4873':'Sandip Chakraborty', '9856':'Amartya Sen',
@@ -485,31 +499,46 @@
         //                 (s ? `<em>View ${s.papers.length} papers</em>` : '') + `</div>`;
         // };
 
+        // const item = ([t, name, note, id], style) => {
+        //     const s = SESSIONS[name];
+        //     const paperCount = s ? s.papers.length : 0;
+        //     const paperIds = s
+        //         ? s.papers.map(p => p[0]).join('; ')
+        //         : '';
+        //     return `<div class="sch-item t-${t}${s ? ' clickable' : ''}"` +
+        //         (s ? ` data-session="${name}" role="button" tabindex="0"` : '') +
+        //         (style ? ` style="${style}"` : '') + `>` +
+        //         (LABEL[t] ? `<small>${LABEL[t]}${style && note ? ' · ' + note : ''}</small>` : '') +
+        //         // `<h4>${id ? `<a href="../workshops.html#${id}">${name}</a>` : name}</h4>` +
+        //         `<h4>${id ? `<a href="${id.startsWith('tutorial') ? 'tutorials.html' : '../workshops.html'}#${id}">${name}</a>` : name}</h4>` +
+        //         (!style && note ? `<span>${note}</span>` : '') +
+        //         (s ? `<span>${s.title}</span>` : '') +
+        //         (s ? `
+        //             <div class="sch-paper-info">
+        //                 <span class="sch-paper-ids">
+        //                     Paper IDs: ${paperIds}
+        //                 </span>
+        //             </div>
+        //         ` : '') +
+        //         (VENUES[name] ? `<span class="sch-venue"><i class="fas fa-location-dot"></i> ${VENUES[name]}</span>` : '') +
+        //         (s ? `<em>View ${paperCount} papers</em>` : '') +
+        //         `</div>`;
+        // };
         const item = ([t, name, note, id], style) => {
-            const s = SESSIONS[name];
-            const paperCount = s ? s.papers.length : 0;
-            const paperIds = s
-                ? s.papers.map(p => p[0]).join('; ')
-                : '';
-            return `<div class="sch-item t-${t}${s ? ' clickable' : ''}"` +
-                (s ? ` data-session="${name}" role="button" tabindex="0"` : '') +
-                (style ? ` style="${style}"` : '') + `>` +
-                (LABEL[t] ? `<small>${LABEL[t]}${style && note ? ' · ' + note : ''}</small>` : '') +
-                // `<h4>${id ? `<a href="../workshops.html#${id}">${name}</a>` : name}</h4>` +
-                `<h4>${id ? `<a href="${id.startsWith('tutorial') ? 'tutorials.html' : '../workshops.html'}#${id}">${name}</a>` : name}</h4>` +
-                (!style && note ? `<span>${note}</span>` : '') +
-                (s ? `<span>${s.title}</span>` : '') +
-                (s ? `
-                    <div class="sch-paper-info">
-                        <span class="sch-paper-ids">
-                            Paper IDs: ${paperIds}
-                        </span>
-                    </div>
-                ` : '') +
-                (VENUES[name] ? `<span class="sch-venue"><i class="fas fa-location-dot"></i> ${VENUES[name]}</span>` : '') +
-                (s ? `<em>View ${paperCount} papers</em>` : '') +
-                `</div>`;
-        };
+        const s = SESSIONS[name], p = PANELS[id];
+        const label = id && !p
+            ? `<a href="${id.startsWith('tutorial') ? 'tutorials.html' : '../workshops.html'}#${id}">${name}</a>` : name;
+        return `<div class="sch-item t-${t}${s || p ? ' clickable' : ''}"` +
+            (s ? ` data-session="${name}"` : p ? ` data-panel="${id}"` : '') +
+            (s || p ? ` role="button" tabindex="0"` : '') +
+            (style ? ` style="${style}"` : '') + `>` +
+            (LABEL[t] ? `<small>${LABEL[t]}${style && note ? ' · ' + note : ''}</small>` : '') +
+            `<h4>${label}</h4>` +
+            (!style && note ? `<span>${note}</span>` : '') +
+            (s ? `<span>${s.title}</span>` : '') +
+            (VENUES[name] ? `<span class="sch-venue"><i class="fas fa-location-dot"></i> ${VENUES[name]}</span>` : '') +
+            (s ? `<em>View ${s.papers.length} papers</em>` : p ? `<em>View panelists</em>` : '') + `</div>`;
+    };
 
         // a list of items = a lane of back-to-back sessions (non-grid rows)
         const slot = x => Array.isArray(x[0])
@@ -594,15 +623,31 @@
                 `<small>Paper #${id}</small></div></li>`).join('') + `</ol>`;
             dlg.showModal();
         };
+        const openPanel = el => {
+            const p = PANELS[el.dataset.panel];
+            const when = DATES[el.closest('.sch-day').dataset.day] + ' · ' +
+                        el.closest('.sch-row').querySelector('.sch-time').textContent;
+            dlg.innerHTML =
+                `<div class="sch-dlg-head"><div><small>${when}</small><h3>Panel Discussion</h3><p>${p.title}</p></div>` +
+                `<button class="sch-dlg-x" aria-label="Close">&times;</button></div>` +
+                `<ul class="sch-panelists">` + p.members.map(([n, a, role, img]) =>
+                    `<li><div class="sch-pimg">${n.split(' ').map(w => w[0]).slice(0, 2).join('')}` +
+                    `<img src="../images/panel/${img}" alt="" onerror="this.style.display='none'"></div>` +
+                    `<div><b>${n}</b>${role ? `<span class="sch-role">${role}</span>` : ''}<small>${a}</small></div></li>`).join('') + `</ul>` +
+                `<a class="sch-dlg-link" href="${p.page}">View panel details <i class="fas fa-arrow-right"></i></a>`;
+            dlg.showModal();
+        };
+        const openAny = el => el.dataset.panel ? openPanel(el) : openSession(el);
 
         document.addEventListener('click', e => {
             const el = e.target.closest('.sch-item.clickable');
-            if (el) return openSession(el);
-            if (e.target === dlg || e.target.closest('.sch-dlg-x')) dlg.close();
+            if (el) return openAny(el);
+            if (e.target === dlg || e.target.closest('.sch-dlg-x')) closeDlg();
         });
+
         document.addEventListener('keydown', e => {
             if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('clickable')) {
-                e.preventDefault(); openSession(e.target);
+                e.preventDefault(); openAny(e.target);
             }
         });
     })();

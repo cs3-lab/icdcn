@@ -5849,7 +5849,23 @@ body:has(.sch-dialog[open]) { overflow: hidden; }
     .sch-downloads { width: 100%; }
     .sch-pdf { flex: 1 1 100%; justify-content: center; }
 }
+/* =============================================================
+   PANEL DISCUSSION: page + schedule popup
+   ============================================================= */
+.tut-sp-head span { display: block; }
+.sch-role { display: block; width: fit-content; margin-top: .3rem; font-size: .68rem; font-weight: 600; color: #1e40af; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 50px; padding: .1rem .6rem; }
+.tut-speaker.moderator { background: #eff6ff; border-color: #bfdbfe; }
 
+/* popup list */
+.sch-panelists { list-style: none; margin: 0; padding: .5rem 1.5rem; overflow-y: auto; }
+.sch-panelists li { display: flex; align-items: center; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid #e5e7eb; }
+.sch-panelists li:last-child { border-bottom: 0; }
+.sch-pimg { position: relative; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #1e40af, #3b82f6); color: #fff; font-weight: 600; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+.sch-pimg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sch-panelists b { display: block; font-size: .95rem; font-weight: 600; color: #111827; }
+.sch-panelists small { display: block; font-size: .8rem; color: #6b7280; }
+.sch-dlg-link { display: block; padding: .9rem 1.5rem; border-top: 1px solid #e5e7eb; font-size: .85rem; font-weight: 600; color: #1e40af; text-decoration: none; }
+.sch-dlg-link:hover { background: #f8fafc; }
 /* =============================================================
    TUTORIALS PAGE
    ============================================================= */
