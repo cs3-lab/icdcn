@@ -277,7 +277,7 @@
                 ['14:00', '15:00', [['poster', 'Poster / Demo / Doctoral Symposium']]],
                 ['15:00', '16:30', S('2A', '2B')],
                 ['16:30', '17:00', [TEA]],
-                ['17:00', '18:00', [['panel', 'Panel']]],
+                ['17:00', '18:00', [['panel', 'Panel', 'When Nodes Think: Agentic AI through the Lens of Distributed Computing and Networking', 'agenticai']]],
                 ['18:00', '18:30', [['tech-talk', 'Tech Talk']]],
                 ['18:30', '19:30', [['meeting', 'SC / OC Meeting']]],
                 ['19:30', '21:00', [['social', 'Welcome Dinner']]]
@@ -361,17 +361,28 @@
         };
 
          const PANELS = {
+            agenticai: {
+                title: 'When Nodes Think: Agentic AI through the Lens of Distributed Computing and Networking',
+                page: 'panel-discussion.html',
+                members: [   // [name, affiliation, role, photo file]
+                    ["Valerie King", 'University of Victoria', '', 'Valerie.png'],
+                    ['Dilip Krishnaswamy', 'CDOT', '', 'dilip-krishnaswamy.webp'],
+                    ['Manish Gupta', 'Google DeepMind', '', 'Manish.png'],
+                    ['Salil Kanhere', 'UNSW Sydney', '', 'salil-kanhere.webp'],
+                    ['John Augustine', 'IIT Madras', 'Moderator', 'john-augustine.webp']
+                ]
+            },
             genai: {
                 title: 'Research and Education in the Time of GenAI',
                 page: 'panel-discussion.html',
                 members: [   // [name, affiliation, role, photo file]
-                    ['Prasant Misra', 'TCS Research', 'Moderator', 'prasant-mishra.webp'],
                     ["Meenakshi D'Souza", 'IIIT Bangalore', '', 'Meenakshi.webp'],
                     ['Yogesh Simmhan', 'IISc Bangalore', '', 'simmhan.webp'],
                     ['Abel M. Kamaluddin', 'Marvell Technologies', '', 'Abed Mohammad.webp'],
-                    ['Kaushik Chowdhury', 'The University of Texas at Austin', '', 'Chowdhury-Kaushik.webp']
+                    ['Kaushik Chowdhury', 'The University of Texas at Austin', '', 'Chowdhury-Kaushik.webp'],
+                    ['Prasant Misra', 'TCS Research', 'Moderator', 'prasant-mishra.webp']
                 ]
-            }
+            },
         };
         /* PRESENTING AUTHOR per paper. Type the name exactly as it appears in AUTHORS,*/
         const PRESENTERS = {
