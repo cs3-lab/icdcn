@@ -1561,3 +1561,63 @@ header.no-transparent .dropdown-menu a { color: #333 !important; }
     .sponsors-section,
     .sponsors { padding: 3rem 1.25rem; }
 }
+
+/* ===== PANEL / INVITED SPEAKERS ===== */
+.invited-section { background: #f8fafc; padding: 4.5rem 2rem; text-align: center; border-top: 1px solid #e5e7eb; }
+.invited-title { font-size: 2rem; color: #1e40af; margin: 0 0 3rem; }
+
+.invited-grid { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5rem 1.5rem; }
+.invited-card { flex: 0 1 190px; }
+
+/* same square-with-blue-offset style as the keynotes, but 120px instead of 170px */
+.invited-img { position: relative; width: 120px; height: 120px; margin: 0 auto 1.1rem; }
+.invited-img::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 100%;
+    height: 100%;
+    background: #9cc2f1;            /* was #2563eb */
+    border: 2px solid #93c5fd;      /* keeps the edge visible on the light section background */
+    border-radius: 6px;
+}.invited-photo { position: relative; z-index: 1; width: 100%; height: 100%; border-radius: 6px; overflow: hidden; background: linear-gradient(135deg, #1e40af, #3b82f6); color: #fff; font-size: 1.6rem; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.invited-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+
+.invited-card h3 { font-size: 1rem; color: #111827; margin: 0 0 .3rem; line-height: 1.35; }
+.invited-card p { font-size: .82rem; color: #6b7280; line-height: 1.5; margin: 0; }
+
+@media (max-width: 600px) {
+    .invited-section { padding: 3rem 1.25rem; }
+    .invited-card { flex-basis: calc(50% - .75rem); }
+}
+
+/* ===== SEPARATOR: Invited Speakers / Venue Highlights ===== */
+.invited-section { background: #eef4ff; }          /* light blue, on-brand and clearly visible */
+
+.gallery-section {
+    position: relative;
+    background: #fff;
+    padding-top: 4.5rem;
+}
+
+/* ===== TITLE UNDERLINE: bar with a dot at each end ===== */
+.invited-title {
+    position: relative;
+    padding-bottom: 1.25rem;
+    margin-bottom: 2.5rem;       /* was 3rem; the underline takes up some of the gap */
+}
+
+.invited-title::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 140px;
+    height: 10px;
+    transform: translateX(-50%);
+    background:
+        radial-gradient(circle at 5px 50%, #1e40af 5px, transparent 5.5px),
+        radial-gradient(circle at calc(100% - 5px) 50%, #1e40af 5px, transparent 5.5px),
+        linear-gradient(#93c5fd, #93c5fd) center / calc(100% - 24px) 2px no-repeat;
+}
