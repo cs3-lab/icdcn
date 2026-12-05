@@ -1517,3 +1517,47 @@ header.no-transparent .dropdown-menu a { color: #333 !important; }
 }
 
 .date-value-new i { font-size: 0.8rem; }
+
+/* ===== SPONSORS + IN-COOPERATION: shared rhythm ===== */
+.sponsors-section,
+.sponsors {
+    padding: 4.5rem 2rem;
+    text-align: center;
+}
+
+.sponsors-section { background: #fff; }
+
+/* In-Cooperation gets a light tint, so the two groups read as separate */
+.sponsors {
+    background: #f8fafc;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* identical heading style and spacing for both sections */
+.sponsors-title,
+.sponsors .section-header h2 {
+    font-size: 2rem;
+    color: #1e40af;
+    margin: 0 0 3rem;
+}
+.sponsors .section-header { margin-bottom: 0; }   /* avoids a double gap */
+
+/* every logo sits on the same centre line */
+.sponsor-tier > a,
+.sponsor-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80px;
+    margin-bottom: 0;
+}
+.sponsor-tier img {
+    margin-bottom: 0;
+    max-height: 64px;
+}
+.sponsor-tier h3 { margin-bottom: 1.25rem; }
+
+@media (max-width: 600px) {
+    .sponsors-section,
+    .sponsors { padding: 3rem 1.25rem; }
+}
