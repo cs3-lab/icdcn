@@ -526,6 +526,9 @@
         // };
         const item = ([t, name, note, id], style) => {
         const s = SESSIONS[name], p = PANELS[id];
+        const paperIds = s
+        ? s.papers.map(p => p[0]).join(' · ')
+        : '';
         const label = id && !p
             ? `<a href="${id.startsWith('tutorial') ? 'tutorials.html' : '../workshops.html'}#${id}">${name}</a>` : name;
         return `<div class="sch-item t-${t}${s || p ? ' clickable' : ''}"` +
@@ -536,6 +539,13 @@
             `<h4>${label}</h4>` +
             (!style && note ? `<span>${note}</span>` : '') +
             (s ? `<span>${s.title}</span>` : '') +
+            (s ? `
+                <div class="sch-paper-info">
+                    <span class="sch-paper-ids">
+                        Paper IDs: ${paperIds}
+                    </span>
+                </div>
+            ` : '') +
             (VENUES[name] ? `<span class="sch-venue"><i class="fas fa-location-dot"></i> ${VENUES[name]}</span>` : '') +
             (s ? `<em>View ${s.papers.length} papers</em>` : p ? `<em>View panelists</em>` : '') + `</div>`;
     };
