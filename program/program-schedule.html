@@ -663,6 +663,7 @@
             ? `<a href="${id.startsWith('tutorial') ? 'tutorials.html' : '../workshops.html'}#${id}">${name}</a>` : name;
         return `<div class="sch-item t-${t}${cont ? ' cont' : ''}${s || p ? ' clickable' : ''}"` +
             (s ? ` data-session="${name}"` : p ? ` data-panel="${id}"` : '') +
+            (/^\d\d:\d\d – \d\d:\d\d$/.test(note || '') ? ` data-time="${note}"` : '') +
             (s || p ? ` role="button" tabindex="0"` : '') +
             (style ? ` style="${style}"` : '') + `>` +
             (LABEL[t] ? `<small>${LABEL[t]}${style && note ? ' · ' + note : ''}</small>` : '') +
@@ -744,7 +745,7 @@
         const openSession = el => {
             const name = el.dataset.session, s = SESSIONS[name];
             const when = DATES[el.closest('.sch-day').dataset.day] + ' · ' +
-                        el.closest('.sch-row').querySelector('.sch-time').textContent;
+             (el.dataset.time || el.closest('.sch-row').querySelector('.sch-time').textContent);
             const full  = s.papers.filter(p => p[2] === 'F').length;
             const short = s.papers.filter(p => p[2] === 'S').length;
             const other = s.papers.length - full - short;
