@@ -5731,7 +5731,16 @@ code {
     .sch-time { text-align: left; padding-top: 0; }
     .sch-item { flex-basis: 100%; }
 }
- 
+
+.sch-grid { grid-template-rows: repeat(var(--rows), minmax(3.5rem, auto)); }  /* was 3.5rem */
+/* second half of a workshop split by a break: label, title and link only */
+.sch-item.cont > :not(small):not(h4):not(em) { display: none; }
+.sch-item.cont h4::after { content: " (continued)"; font-size: .8em; font-weight: 400; color: #6b7280; }
+
+.sch-more { display: block; margin-top: .35rem; font-size: .72rem; font-weight: 600; color: #1e40af; text-decoration: none; }
+.sch-more:hover { text-decoration: underline; }
+.sch-tag.ws { background: #e5e7eb; color: #374151; }
+
 /* ===== SCHEDULE — back-to-back lane beside a parallel session ===== */
 .sch-slots > .sch-item { display: flex; flex-direction: column; justify-content: center; }
 .sch-lane { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: .6rem; }
