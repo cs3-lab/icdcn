@@ -442,6 +442,60 @@
                 ]
             },
         };
+
+        /* Key = the title on the card (speaker name) or 'tutorial-day-N'.
+        Leave title / abstract / bio as '' until ready; the popup shows "To be announced".
+        speakers: [name, affiliation, photo path, bio]. Remove `page` for no link. */
+        const TALKS = {
+            'tutorial-day-1': {
+                kind: 'Tutorial',
+                title: 'Supervised Distributed Computing with a Byzantine Majority',
+                abstract: 'Distributed computation in the presence of Byzantine agents often relies on agreement among the agents to validate results. However, when individual task outputs can be checked independently, computation can succeed even if the majority of the workers are Byzantine. In this tutorial, we present supervised distributed computing, wherein a reliable supervisor coordinates worker agents to solve large-scale computation that is designed in the form of a directed acyclic graph of verifiable tasks. We show how lightweight verification and pipelined scheduling allow the computation to succeed with high probability for any fixed Byzantine fraction below one. At the same time, honest workers execute each task only about once on average.',
+                speakers: [
+                    ['Prof. John Augustine', 'IIT Madras', '../images/tutorial/john.webp', 'John Augustine is a professor in the Department of Computer Science and Engineering at the Indian Institute of Technology Madras. He holds a PhD from the Donald Bren School of Information and Computer Sciences at UC Irvine. His research interests are in distributed algorithms, specifically focusing on distributed trust issues that emerge in settings where participants may behave maliciously. He has co-authored many refereed articles that have appeared in highly reputed conferences (SODA, FOCS, PODC, NEURIPS, DISC, SPAA, IPDPS, etc.) and journals (Algorithmica, SICOMP, TCS, JPDC, TPDS, etc.). He was the chair of the distributed computing track at ICDCN 2022 and is currently serving as an associate editor for the Journal of Parallel and Distributed Computing and for Distributed Computing.'],
+                    ['Dr. Manish Kumar', 'IIT (ISM) Dhanbad', '../images/tutorial/Manish-Kumar.webp', 'Manish Kumar is an assistant professor in the Department of Computer Science and Engineering at the Indian Institute of Technology (Indian School of Mines) Dhanbad. He holds a PhD from the Indian Statistical Institute, Kolkata, where he worked under the supervision of Prof. Anisur Rahaman Molla. Prior to joining IIT (ISM) Dhanbad, he was an ANRF National Postdoctoral Fellow at IIT Madras, where he worked with Prof. John Augustine. His research interests are in distributed algorithms, specifically focusing on fault tolerance and efficient coordination in message-passing and mobile-agent systems. His recent research explores distributed computation in settings where participants have access to external data sources and may behave maliciously. He has co-authored several refereed articles that have appeared in reputed conferences (PODC, DISC, SPAA, AAMAS, etc.) and journals (IEEE Transactions on Parallel and Distributed Systems, Distributed Computing, etc.).']
+                ],
+                page: ['tutorials.html#tutorial-day-1', 'Tutorial details']
+            },
+            'tutorial-day-4': {
+                kind: 'Tutorial', 
+                title: 'The DPU Redefined for AI: Hands on Programmable Infrastructure with Marvell OCTEON DPUs and 100G NICs on a Live Campus Datacenter', 
+                abstract: 'AI workloads are moving bottlenecks from accelerators to the surrounding infrastructure: networking, data movement, storage, and security. This tutorial traces the NIC’s evolution from fixed-function devices to SmartNICs, SuperNICs, and DPUs, and contrasts their programming models: embedded RISC-V cores, P4 pipelines, and Arm-based DPUs. To show why programmability matters, lectures and demos on Marvell OCTEON DPUs to cover AI cluster workloads: frontend and backend NIC functions. The tutorial is hands-on by design: 45 minutes of theory, then over two hours of guided remote labs on Marvell OCTEON CN106K DPUs and Intel 100GbE NICs in the IITH DAO datacenter.', 
+                speakers: [
+                    ['Dr Praveen Tammana', 'IIT Hyderabad', '../images/tutorial/praveent.webp', 'Praveen is currently working as an Assistant Professor in the Department of Computer Science at the Indian Institute of Technology Hyderabad (IIT-Hyderabad). Before IITH, he was a postdoctoral researcher in the Computer Science Department at Princeton University, USA. He received his PhD from the University of Edinburgh in 2018. His research interests are at the intersection of AI, Systems, Networks, and Security. He leads the NetX lab (https://www.netxiith.in/) and has published many papers at top networked systems conferences, including CoNEXT, SOCC, NSDI, OSDI, and SOSR.'],
+                    ['Abed Mohammad Kamaluddin', 'Marvell Technology', '../images/tutorial/Abed Mohammad.webp', 'Abed Mohammad Kamaluddin is a Director at Marvell Technology, where he leads R&D in next-generation AI infrastructure, networking, and semiconductor platforms. His interests span DPU architectures, programmable dataplanes, 5G, network and memory fabrics, and hardware-software co-design, with a focus on scalable systems for AI and cloud computing. He has led open-source initiatives including Marvell DAO, VPP, SONiC, and P4, and is actively engaged in industry-academia research collaborations, graduate education, and community building around emerging systems and networking technologies. He holds an M.Tech from IIT Roorkee and a B.Tech from Aligarh Muslim University.']
+                ],
+                page: ['tutorials.html#tutorial-day-4', 'Tutorial details']
+            },
+            'Kaushik Chowdhury': {
+                kind: 'Keynote', 
+                title: 'AI-Native Receivers: Testing, Lifelong Adaptation, and Practical Deployment in Cellular Networks', 
+                abstract: 'AI-native wireless receivers have shown impressive bit error rate (BER) gains over classical designs. Yet real-world adoption remains slow due to concerns about failure risk and operational uncertainty once models leave the lab. This talk presents an end-to-end view of how AI-native receivers can be made deployable around three practical pillars. First, we address testing before deployment using an AI-guided test generation framework that benchmarks pre-trained AI-native receivers without requiring exhaustive enumeration of channel and environment conditions. Second, we tackle continuous adaptation after deployment through a measurement–recovery framework that detects distribution shifts from pilots (e.g., changes in channel profile, speed, delay spread) and triggers finite retraining spurts only when needed. Our approach decides whether retraining is warranted even as deployment conditions drift. Third, we explore coexistence with classical receivers by switching between AI-native and classical decoding with a viewpoint of minimizing energy consumption when specific types of traffic are detected in the network.  Together, these three components outline a deployable blueprint for AI-native receivers that are testable before launch, self-correcting in the field, and interoperable with classical stacks.',
+                speakers: [['Kaushik Chowdhury', 'Ernest Cockrell, Jr. Memorial Chair in Engineering, University of Texas at Austin', '../images/profiles/Chowdhury-Kaushik.png', 'Prof. Kaushik Chowdhury holds the Ernest Cockrell, Jr., Memorial Chair in the Electrical and Computer Engineering department at The University of Texas at Austin, USA. His research spans applied machine learning for wireless systems, including deep learning for spectrum sensing and sharing, RF cybersecurity, multimodal sensor fusion and digital twins. He is a Fellow of the IEEE. His work has been recognized with major honors, including being a finalist for the 2023 US Blavatnik National Awards for Young Scientists, the U.S. Presidential Early Career Award for Scientists and Engineers (PECASE), the DARPA Young Faculty Award, the ONR Director of Research Early Career Award, and the NSF CAREER Award.']],
+                page: ['keynote.html#speaker-3', 'Keynote speakers']
+            },
+            'Manish Gupta': {
+                kind: 'Keynote', 
+                title: 'The Transformative Power of AI and Open Challenges', 
+                abstract: 'This session will explore recent advances in artificial intelligence, with a focus on deep learning, foundation models, and AI agents. It will highlight the remarkable progress of AI in understanding, prediction, and creativity, while examining key challenges in safety, fairness, transparency, and computational efficiency. Emphasizing the importance of Inclusive AI, the session will present advances in enhancing the multilingual capabilities and cultural understanding of foundation models such as Gemini, improving the efficiency of large language models, and leveraging satellite imagery to transform agriculture and improve the livelihoods of farmers in the Global South. It will also explore how agentic frameworks can further enhance AI capabilities. Through these examples, the session will showcase the potential of AI to address pressing global challenges and highlight exciting open research questions that lie ahead.',
+                speakers: [['Manish Gupta', 'ACM Fellow', '../images/profiles/Manish.png', 'Dr. Manish Gupta is a Senior Director at Google DeepMind, leading teams conducting AI research across India, Japan and Singapore. Previously, Manish has led VideoKen, a video technology startup, and the research centers for Xerox and IBM in India. As a Senior Manager at the IBM T.J. Watson Research Center in Yorktown Heights, New York, Manish led the team developing system software for the Blue Gene/L supercomputer. IBM was awarded a National Medal of Technology and Innovation for Blue Gene by the then US President Barack Obama in 2009. Manish holds a Ph.D. in Computer Science from the University of Illinois at Urbana Champaign. He has co-authored about 75 papers, with over 8,000 citations in Google Scholar and h-index of 50, and has been granted 19 US patents. While at IBM, Manish received two Outstanding Technical Achievement Awards, an Outstanding Innovation Award and the Lou Gerstner Team Award for Client Excellence. Manish is a Fellow of ACM and the Indian National Academy of Engineering, and a recipient of a Distinguished Alumnus Award from IIT Delhi.']],
+                page: ['keynote.html#speaker-2', 'Keynote speakers']
+            },
+            'Valerie King': {
+                kind: 'Keynote', title: 'Fault tolerant agreement in the real world', abstract: 'How do we obtain knowledge? We may consider knowledge as directly obtainable, through experiment or extensive research,  or communicated by peers. The Byzantine agreement problem typically assumes that the bits held by individual peers have no external existence, yet there are many instances where what we seek to learn or agree upon can be ascertained. We first look at what we call the external memory model where real world facts may be learned directly and individually at high cost, but the goal is to use collaboration and communication to divide this cost among peers, some of whom are adversarial. In the second part of the talk, we look at physical world  of mobile agents where facts must be acquired at various locations. Both models provide surprisingly high resilience to Byzantine fault tolerance with information theoretic security.',
+                speakers: [['Valerie King', 'ACM Fellow', '../images/profiles/Valerie King.png', 'Valerie King is Professor in the Department of Computer Science at the University of Victoria. She received her PhD in computer science in 1988 from the University of California, Berkeley under the supervision of Richard Karp, a JD degree from the UC Berkeley School of Law in 1983 and an AB degree from Princeton University in mathematics. She held postdoctoral fellowships at University of Toronto under Faith Ellen and at Princeton under Andrew CC Yao. She held visiting professor positions at Hebrew University, University of Copenhagen, University of Toronto, UC Berkeley, and Ecole Normale Superieur in Paris. Her industrial research experience includes Microsoft Research (Silicon Valley Center), Compaq and HP Systems Research Center in Palo Alto, and NECI in Princeton. In addition she was a member of the Institute for Advanced Study in Princeton and the Simons Institute. She served on the editorial board of the Journal of Discrete Algorithms, organized many workshops, and served on numerous technical committees and panels, including the Independent Panel on Internet Voting for Elections BC and PC Chair of STOC 2017. She is the author of over 85 refereed publications. In 2014, she received the distinction ACM Fellow for her work on randomized algorithms, especially dynamic graph algorithms and Byzantine fault tolerant distributed computing.']],
+                page: ['keynote.html#speaker-1', 'Keynote speakers']
+            },
+            'Shivkumar Kalyanaraman': {          // plenary: no page link
+                kind: 'Plenary Talk', title: '', abstract: '',
+                speakers: [['Shivkumar Kalyanaraman', 'CEO, ANRF', '../images/profiles/shivkumar.png', '']]
+            },
+            'Gopal Pandurangan': {
+                kind: 'Plenary Talk', title: '', abstract: '',
+                speakers: [['Gopal Pandurangan', 'University of Houston, USA', '../images/committee/gopal.webp', '']]
+            }
+        };
+
         /* PRESENTING AUTHOR per paper. Type the name exactly as it appears in AUTHORS,*/
         const PRESENTERS = {
             '1281':'Namrata Namrata','1623':'Meenu Rani Dey','3924':'Utkalika Satapathy','4317':'','7013':'Satyabrata Das Adhikari','7602':'Kajori Majumdar','8688':'Sneha Benny',
@@ -452,7 +506,7 @@
             '0982': 'Ashish Pandey', '3305': 'Jagan G', '3709': 'Ananya Pandey', '4025': 'Ajay Kattepur', '4476': 'Gowry Sailaja Vuravakonda', '5899': 'Sreelakshmi P', '6782': 'Sedar Olmez', '8532': 'Tom Kurian',
             '3067': 'Ajay Pratap', '4016': 'Utkarsh Shukla', '4344': 'Saha Alam', '4436': 'Bhaskara Santhosh Egala', '4848': 'Koganti Yasasvitha',
             '1668':'Akanksha Dwivedi', '7864':'Nithin Salevemula', '5694':'', '4592':'', '6292':'Jayson Boubin', '4873':'Sandip Chakraborty', '9856':'Amartya Sen',
-            '7509':'Anisur Rahaman Molla', '8477':'Khaled Jawhar', '6778':'Joseph Briones', '8466':'Rohit Kumar', '0004':'Alakesh Kalita', '9837':'Alakesh Kalita', '5697':'Alakesh Kalita',
+            '7509':'', '8477':'Khaled Jawhar', '6778':'Joseph Briones', '8466':'Rohit Kumar', '0004':'Alakesh Kalita', '9837':'Alakesh Kalita', '5697':'Alakesh Kalita',
             '4251':'Habib Mostafaei', '7981':'Raju Shrestha', '0412':'Aryabartta Sahu', '0494':'Aryabartta Sahu', '4890':'Chittaranjan Swain', '4651':'Pooja Desai', '1288':'Shubham Shubham',
             '3555':'Priyanka Sinha', '0755':'Priyanka Sinha', '4544':'', '4719':'Ajay Pratap', '9290':'Shivansh Mishra', '4470':'Sathya Peri', '9622':'Debasish Pattanayak',
             '9623':'Sumit Haldar', '4527':'', '3693':'Sathya Peri', '3656':'Rajarshi Bhose', '4616':'Duong Ngoc Nguyen', '7565':'Anil Kumar Chillara', '9691':'Chandrasekaran K',
@@ -614,46 +668,6 @@
         const LABEL = { keynote: 'Keynote', session: 'Technical Session', workshop: 'Workshop', plenary: 'Plenary Talk'};
         const KIND = { F: ['Full', 'full'], S: ['Short', 'short'] };   // anything else gets no tag
         const mins = t => { const [h, m] = t.split(':'); return h * 60 + +m; };
-
-        // style is only passed for time-proportional (grid) rows
-        // const item = ([t, name, note, id], style) => {
-        //     const s = SESSIONS[name];
-        //     return `<div class="sch-item t-${t}${s ? ' clickable' : ''}"` +
-        //         (s ? ` data-session="${name}" role="button" tabindex="0"` : '') +
-        //         (style ? ` style="${style}"` : '') + `>` +
-        //         (LABEL[t] ? `<small>${LABEL[t]}${style && note ? ' · ' + note : ''}</small>` : '') +
-        //         `<h4>${id ? `<a href="../workshops.html#${id}">${name}</a>` : name}</h4>` +
-        //                 (!style && note ? `<span>${note}</span>` : '') +
-        //                 (s ? `<span>${s.title}</span>` : '') +
-        //                 (VENUES[name] ? `<span class="sch-venue"><i class="fas fa-location-dot"></i> ${VENUES[name]}</span>` : '') +
-        //                 (s ? `<em>View ${s.papers.length} papers</em>` : '') + `</div>`;
-        // };
-
-        // const item = ([t, name, note, id], style) => {
-        //     const s = SESSIONS[name];
-        //     const paperCount = s ? s.papers.length : 0;
-        //     const paperIds = s
-        //         ? s.papers.map(p => p[0]).join('; ')
-        //         : '';
-        //     return `<div class="sch-item t-${t}${s ? ' clickable' : ''}"` +
-        //         (s ? ` data-session="${name}" role="button" tabindex="0"` : '') +
-        //         (style ? ` style="${style}"` : '') + `>` +
-        //         (LABEL[t] ? `<small>${LABEL[t]}${style && note ? ' · ' + note : ''}</small>` : '') +
-        //         // `<h4>${id ? `<a href="../workshops.html#${id}">${name}</a>` : name}</h4>` +
-        //         `<h4>${id ? `<a href="${id.startsWith('tutorial') ? 'tutorials.html' : '../workshops.html'}#${id}">${name}</a>` : name}</h4>` +
-        //         (!style && note ? `<span>${note}</span>` : '') +
-        //         (s ? `<span>${s.title}</span>` : '') +
-        //         (s ? `
-        //             <div class="sch-paper-info">
-        //                 <span class="sch-paper-ids">
-        //                     Paper IDs: ${paperIds}
-        //                 </span>
-        //             </div>
-        //         ` : '') +
-        //         (VENUES[name] ? `<span class="sch-venue"><i class="fas fa-location-dot"></i> ${VENUES[name]}</span>` : '') +
-        //         (s ? `<em>View ${paperCount} papers</em>` : '') +
-        //         `</div>`;
-        // };
         const item = ([t, name, note, id, cont], style) => {
         const s = SESSIONS[name], p = PANELS[id];
         const paperIds = s
@@ -708,7 +722,19 @@
         const days = document.querySelectorAll('.sch-day');
  
         days.forEach(d => d.innerHTML = DAYS[d.dataset.day].map(row).join(''));
- 
+        document.querySelectorAll('.sch-item.t-tutorial, .sch-item.t-keynote, .sch-item.t-plenary').forEach(el => {
+            const key = el.classList.contains('t-tutorial')
+                ? 'tutorial-day-' + el.closest('.sch-day').dataset.day
+                : el.querySelector('h4').textContent.trim();
+            if (!TALKS[key]) return;
+            el.classList.add('clickable');
+            el.dataset.talk = key;
+            el.setAttribute('role', 'button');
+            el.tabIndex = 0;
+            el.querySelectorAll('.sch-more').forEach(a => a.remove());               // old "Find details" link
+            el.querySelectorAll('h4 a').forEach(a => a.replaceWith(a.textContent));  // title link would leave the page
+            el.insertAdjacentHTML('beforeend', '<em>View details</em>');
+        });
         const show = n => {
             tabs.forEach(t => {
                 const on = t.dataset.day === n;
@@ -781,7 +807,29 @@
                 `<a class="sch-dlg-link" href="${p.page}">View panel details <i class="fas fa-arrow-right"></i></a>`;
             dlg.showModal();
         };
-        const openAny = el => el.dataset.panel ? openPanel(el) : openSession(el);
+
+        const openTalk = el => {
+        const t = TALKS[el.dataset.talk], sp = t.speakers || [];
+        const when = DATES[el.closest('.sch-day').dataset.day] + ' · ' +
+                    el.closest('.sch-row').querySelector('.sch-time').textContent;
+        const venue = el.querySelector('.sch-venue');
+        const tba = '<span class="sch-tba">To be announced.</span>';
+        dlg.innerHTML =
+            `<div class="sch-dlg-head"><div><small>${t.kind} · ${when}</small>` +
+            `<h3>${t.title || 'Talk title to be announced'}</h3>` +
+            (venue ? `<p class="sch-venue">${venue.innerHTML}</p>` : '') + `</div>` +
+            `<button class="sch-dlg-x" aria-label="Close">&times;</button></div>` +
+            `<div class="sch-talk"><h4>Abstract</h4><p>${t.abstract || tba}</p>` +
+            (sp.length ? `<h4>${sp.length > 1 ? 'Speakers' : 'About the speaker'}</h4><ul class="sch-panelists">` +
+                sp.map(([n, a, img, bio]) =>
+                    `<li><div class="sch-pimg">${n.replace(/^(Prof\.|Dr\.)\s*/, '').split(' ').map(w => w[0]).slice(0, 2).join('')}` +
+                    (img ? `<img src="${img}" alt="" onerror="this.style.display='none'">` : '') + `</div>` +
+                    `<div><b>${n}</b><small>${a}</small>${bio ? `<p class="sch-bio">${bio}</p>` : ''}</div></li>`).join('') + `</ul>` : '') +
+            `</div>` +
+            (t.page ? `<a class="sch-dlg-link" href="${t.page[0]}">${t.page[1]} <i class="fas fa-arrow-right"></i></a>` : '');
+        dlg.showModal();
+        };
+        const openAny = el => el.dataset.talk ? openTalk(el) : el.dataset.panel ? openPanel(el) : openSession(el);
 
         document.addEventListener('click', e => {
             const el = e.target.closest('.sch-item.clickable');
