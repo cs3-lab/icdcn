@@ -816,7 +816,7 @@ header.scrolled   .mobile-menu { color: #1e293b; }
     max-width: 1200px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     /* grid-template-columns: repeat(5, 1fr); */
     gap: 2.5rem;
     align-items: start;
@@ -837,6 +837,7 @@ header.scrolled   .mobile-menu { color: #1e293b; }
     display: block;
     margin-left: auto;
     margin-right: auto;
+    align-self: center;
 }
 
 .sponsor-tier p {
@@ -878,6 +879,19 @@ header.scrolled   .mobile-menu { color: #1e293b; }
 
 @media (max-width: 600px) {
     .sponsor-tier.wide .sponsor-logos img { height: 56px; }
+}
+
+/* Platinum: own row at the top, logos a little larger than Gold */
+.sponsor-tier.platinum {
+    flex-basis: 100%;
+}
+
+.sponsor-tier.platinum .sponsor-logos img {
+    height: 56px;
+}
+
+@media (max-width: 600px) {
+    .sponsor-tier.platinum .sponsor-logos img { height: 52px; }
 }
 
 /* ===== GALLERY ===== */
