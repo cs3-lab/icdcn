@@ -1,0 +1,15 @@
+{
+  "name": "ICDCN 2027 Program",
+  "short_name": "ICDCN 2027",
+  "description": "Program schedule for ICDCN 2027, NITK Surathkal, January 4-7, 2027",
+  "start_url": "program/program-schedule.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1e40af",
+  "icons": [
+    { "src": "images/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "images/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "images/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

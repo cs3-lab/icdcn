@@ -8,6 +8,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/pages.css">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <meta name="theme-color" content="#1e40af">
+    <meta name="apple-mobile-web-app-title" content="ICDCN 2027">
+    <link rel="apple-touch-icon" href="../images/icons/icon-192.png">
 </head>
 <body>
 
@@ -125,6 +129,10 @@
                         <i class="fas fa-calendar-alt"></i> Satellite Event Details (PDF)
                     </a>
                 </div>
+                <button class="sch-install" id="schInstall" hidden><i class="fas fa-mobile-screen"></i> Add to home screen</button>
+                <p class="sch-install-tip" id="schTip" hidden>
+                    On iPhone: tap <b>Share</b> <i class="fas fa-arrow-up-from-bracket"></i>, then <b>Add to Home Screen</b>.
+                </p>
             </div>
  
             <div class="sch-legend">
@@ -846,5 +854,23 @@
         });
     })();
     </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('../sw.js').catch(() => {}));
+        }
+        (function () {
+            const btn = document.getElementById('schInstall'), tip = document.getElementById('schTip');
+            const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+            if (!btn || standalone) return;                       // already installed: show nothing
+            let deferred;
+            addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; btn.hidden = false; });
+            if (/iphone|ipad|ipod/i.test(navigator.userAgent)) btn.hidden = false;   // iOS has no install event
+            btn.addEventListener('click', async () => {
+                if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; btn.hidden = true; }
+                else tip.hidden = !tip.hidden;                    // iOS: show the manual steps
+            });
+            addEventListener('appinstalled', () => { btn.hidden = true; tip.hidden = true; });
+        })();
+        </script>
 </body>
 </html>
