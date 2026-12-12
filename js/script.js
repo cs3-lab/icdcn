@@ -197,6 +197,48 @@
         const t = current && deadline(current.textContent);
         if (t && Date.now() > t) item.classList.add('past');
     });
+    // ===== INSTALL BANNER (shown once per visitor) =====
+(function () {
+    const banner = document.getElementById('installBanner');
+    if (!banner) return;                                   // only exists on index.html
+
+    const KEY = 'icdcn_install_done';
+    const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+    const set = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
+
+    const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    if (standalone || get()) return;                       // installed, or already answered
+
+    const yes = document.getElementById('installYes'),
+          no  = document.getElementById('installNo'),
+          x   = document.getElementById('installX'),
+          msg = document.getElementById('installMsg');
+    let deferred = null, timer = null;
+
+    const show = () => { if (!get()) banner.hidden = false; };
+    const done = () => { set(); banner.hidden = true; clearTimeout(timer); };
+
+    // Chrome, Edge, Android: the browser tells us the site is installable
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; timer = setTimeout(show, 4000); });
+    // iPhone / iPad: no such event, so we show the manual steps
+    if (/iphone|ipad|ipod/i.test(navigator.userAgent)) timer = setTimeout(show, 4000);
+
+    yes.addEventListener('click', async () => {
+        if (deferred) {
+            deferred.prompt();
+            await deferred.userChoice;                     // either answer counts as "asked once"
+            deferred = null;
+            done();
+        } else {                                           // iOS
+            msg.innerHTML = 'Tap <b>Share</b> <i class="fas fa-arrow-up-from-bracket"></i>, then <b>Add to Home Screen</b>.';
+            yes.hidden = true;
+            no.textContent = 'Got it';
+        }
+    });
+    no.addEventListener('click', done);
+    x.addEventListener('click', done);
+    addEventListener('appinstalled', done);
+})();
 })();
 // ===== KEYNOTE PHOTO LOAD DETECTION =====
 document.querySelectorAll('.keynote-card-photo img').forEach(img => {

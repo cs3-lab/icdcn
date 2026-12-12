@@ -1731,3 +1731,21 @@ header.no-transparent .dropdown-menu a { color: #333 !important; }
     .sponsors-grid .sponsor-logos img { height: 48px; }
     .sponsors-grid .sponsor-tier.platinum .sponsor-logos img { height: 52px; }
 }
+
+/* ===== INSTALL BANNER ===== */
+.install-banner { position: fixed; left: 1.5rem; bottom: 1.5rem; z-index: 1100; display: flex; align-items: flex-start; gap: .9rem; width: min(440px, calc(100% - 3rem)); background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: .95rem 2.4rem .95rem .95rem; box-shadow: 0 12px 40px rgba(15,23,42,.22); animation: fadeInUp .35s ease-out both; }
+.install-banner[hidden] { display: none; }
+.install-banner-icon { width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0; }
+.install-banner-body strong { display: block; font-size: .92rem; color: #111827; line-height: 1.35; }
+.install-banner-body span { display: block; font-size: .8rem; color: #6b7280; line-height: 1.55; margin-top: .2rem; }
+.install-banner-actions { display: flex; align-items: center; gap: .75rem; margin-top: .75rem; }
+.install-yes { font: 600 .8rem 'Inter', sans-serif; color: #fff; background: #1e40af; border: 0; border-radius: 50px; padding: .5rem 1.1rem; cursor: pointer; }
+.install-yes:hover { background: #1d4ed8; }
+.install-no { font: 500 .8rem 'Inter', sans-serif; color: #6b7280; background: none; border: 0; cursor: pointer; padding: .5rem .25rem; }
+.install-no:hover { color: #111827; }
+.install-x { position: absolute; top: .45rem; right: .65rem; background: none; border: 0; font-size: 1.4rem; line-height: 1; color: #9ca3af; cursor: pointer; }
+.install-x:hover { color: #111827; }
+
+@media (max-width: 768px) {
+    .install-banner { left: 1rem; right: 1rem; width: auto; bottom: 4.75rem; }   /* sits above the scroll-to-top button */
+}

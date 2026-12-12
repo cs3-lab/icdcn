@@ -17,6 +17,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#1e40af">
+    <meta name="apple-mobile-web-app-title" content="ICDCN 2027">
+    <link rel="apple-touch-icon" href="images/icons/icon-192.png">
 </head>
 <body>
 
@@ -830,7 +834,18 @@
 
         </div>
     </section>
-
+    <div class="install-banner" id="installBanner" role="dialog" aria-label="Add ICDCN 2027 to your home screen" hidden>
+        <img src="images/icons/icon-192.png" alt="" class="install-banner-icon">
+        <div class="install-banner-body">
+            <strong>Get the ICDCN 2027 schedule on your phone</strong>
+            <span id="installMsg">Add it to your home screen for quick access, even offline.</span>
+            <div class="install-banner-actions">
+                <button type="button" class="install-yes" id="installYes">Add to home screen</button>
+                <button type="button" class="install-no" id="installNo">Not now</button>
+            </div>
+        </div>
+        <button type="button" class="install-x" id="installX" aria-label="Close">&times;</button>
+    </div>
     <button class="scroll-top-btn" aria-label="Scroll to top">
         <i class="fas fa-chevron-up"></i>
     </button>
@@ -887,7 +902,10 @@
     </script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
     <script src="js/script.js"></script>
-    
-
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+        }
+    </script>    
 </body>
 </html>
