@@ -1635,3 +1635,99 @@ header.no-transparent .dropdown-menu a { color: #333 !important; }
         radial-gradient(circle at calc(100% - 5px) 50%, #1e40af 5px, transparent 5.5px),
         linear-gradient(#93c5fd, #93c5fd) center / calc(100% - 24px) 2px no-repeat;
 }
+
+/* ===== SPONSORS: 3 + 2 rows, centred, with dividers ===== */
+/* .sponsors-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;   
+    align-items: stretch;      
+    gap: 3rem 0;
+    max-width: 1200px;
+    margin: 0 auto;
+} 
+*/
+
+/* three per row; these selectors also override the .wide / .platinum widths set earlier */
+.sponsor-tier,
+.sponsor-tier.wide,
+.sponsor-tier.platinum {
+    flex: 0 0 33.333%;
+    padding: 0 2rem;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+/* vertical line between neighbouring categories */
+.sponsor-tier + .sponsor-tier { border-left: 1px solid #d1d9e6; }
+.sponsor-tier:nth-child(4)    { border-left: 0; }   /* first tier of row 2 has no line on its left */
+
+/* tablet and phone: stack the tiers and use horizontal lines */
+@media (max-width: 900px) {
+    .sponsors-grid { gap: 2rem 0; }
+
+    .sponsor-tier,
+    .sponsor-tier.wide,
+    .sponsor-tier.platinum {
+        flex-basis: 100%;
+        padding: 2rem 1rem 0;
+    }
+
+    .sponsor-tier + .sponsor-tier {
+        border-left: 0;
+        border-top: 1px solid #d1d9e6;
+    }
+}
+
+/* ===== SPONSORS: Platinum | Gold | Silver, then Travel Grants | Banking Partner ===== */
+.sponsors-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3rem 0;
+    align-items: stretch;          /* dividers run the full height of the row */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.sponsor-tier,
+.sponsor-tier.wide,
+.sponsor-tier.platinum {
+    min-width: 0;
+    padding: 0 1.5rem;
+    text-align: center;
+}
+
+/* row 1 */
+.sponsor-tier:nth-child(1) { grid-column: 1 / span 4; }    /* Platinum */
+.sponsor-tier:nth-child(2) { grid-column: 5 / span 5; }    /* Gold     */
+.sponsor-tier:nth-child(3) { grid-column: 10 / span 3; }   /* Silver   */
+/* row 2: centred pair */
+.sponsor-tier:nth-child(4) { grid-column: 3 / span 4; }    /* Travel Grants  */
+.sponsor-tier:nth-child(5) { grid-column: 7 / span 4; }    /* Banking Partner */
+
+/* vertical dividers */
+.sponsor-tier + .sponsor-tier { border-left: 1px solid #d1d9e6; }
+.sponsor-tier:nth-child(4)    { border-left: 0; }
+
+/* logos: fixed height per tier, shrink gracefully if the column is tight */
+.sponsors-grid .sponsor-logos { flex-wrap: nowrap; gap: 1.25rem; }
+.sponsors-grid .sponsor-logos a { flex: 0 1 auto; min-width: 0; }
+.sponsors-grid .sponsor-logos img {
+    height: 56px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+.sponsors-grid .sponsor-tier.platinum .sponsor-logos img { height: 64px; }
+
+/* tablet and phone: one tier per row, horizontal lines */
+@media (max-width: 1000px) {
+    .sponsors-grid { grid-template-columns: 1fr; gap: 2rem 0; }
+    .sponsor-tier:nth-child(n) { grid-column: 1 / -1; padding: 2rem 1rem 0; border-left: 0; }
+    .sponsor-tier + .sponsor-tier { border-top: 1px solid #d1d9e6; }
+}
+
+@media (max-width: 600px) {
+    .sponsors-grid .sponsor-logos img { height: 48px; }
+    .sponsors-grid .sponsor-tier.platinum .sponsor-logos img { height: 52px; }
+}
