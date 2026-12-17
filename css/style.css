@@ -1749,3 +1749,24 @@ header.no-transparent .dropdown-menu a { color: #333 !important; }
 @media (max-width: 768px) {
     .install-banner { left: 1rem; right: 1rem; width: auto; bottom: 4.75rem; }   /* sits above the scroll-to-top button */
 }
+
+/* ===== INVITED SPEAKERS: 4 per row ===== */
+.invited-grid {
+    --cols: 4;
+    --gap: 1.5rem;
+    max-width: 960px;                    /* was 1100px */
+    gap: 2.5rem var(--gap);
+    justify-content: center;             /* centres the short last row */
+}
+
+.invited-card {
+    flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+}
+
+@media (max-width: 900px) {
+    .invited-grid { --cols: 3; }         /* 3-3-3-2 on tablets */
+}
+
+@media (max-width: 600px) {
+    .invited-grid { --cols: 2; --gap: 1rem; }   /* 2 per row on phones */
+}
