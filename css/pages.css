@@ -5928,3 +5928,4 @@ body:has(.sch-dialog[open]) { overflow: hidden; }
 .sch-install:hover { background: #1d4ed8; }
 .sch-install[hidden], .sch-install-tip[hidden] { display: none; }
 .sch-install-tip { font-size: .8rem; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: .6rem .9rem; margin: -.25rem 0 1rem; }
+.sch-grid { grid-template-rows: repeat(var(--rows), minmax(1.2rem, auto)); }  /* was minmax(3.5rem, auto) */
