@@ -119,7 +119,7 @@
             <div class="sch-top">
                 <span class="sch-tz"><i class="fas fa-clock"></i> All times in IST (UTC+5:30)</span>
                 <div class="sch-downloads">
-                    <a href="../assets/ICDCN_2027_Program_Schedule.pdf" download class="sch-pdf">
+                    <a href="../assets/ICDCN_2027_Program_Schedule_PDF.pdf" download class="sch-pdf">
                         <i class="fas fa-download"></i> Program Schedule (PDF)
                     </a>
                     <a href="../assets/ICDCN_2027_Session_Details.pdf" download class="sch-pdf">
@@ -248,14 +248,14 @@
         An empty string shows nothing. You can also add other items by title,
         e.g. 'NWDCN': 'LHC – Room 201' or 'Kaushik Chowdhury': 'Main Auditorium'. */
         const VENUES = {
-            // 'NWDCN': 'LHC C - Seminar Hall (Ground Floor)','DAB-SN / MLBSS / SecDLT': ' LHC C - Senate Hall (2nd Floor)',
-            'NWDCN': 'LHC C - Seminar Hall (Ground Floor)', 'DAB-SN': 'LHC C - Senate Hall (2nd Floor)', 'MLBSS / SecDLT': ' LHC C - Senate Hall (2nd Floor)',
+            'NWDCN': 'LHC C - Seminar Hall (Ground Floor)','DAB-SN / MLBSS / SecDLT': ' LHC C - Senate Hall (2nd Floor)',
+            // 'NWDCN': 'LHC C - Seminar Hall (Ground Floor)', 'DAB-SN': 'LHC C - Senate Hall (2nd Floor)', 'MLBSS / SecDLT': ' LHC C - Senate Hall (2nd Floor)',
             'Tutorial': 'LHC C - Seminar Hall (Ground Floor)',
             'Kaushik Chowdhury': 'LHC C - Seminar Hall (Ground Floor)',
-            'SoCIeTY': 'LHC C - Seminar Hall (Ground Floor)', 'APQN': 'LHC C - Senate Hall (2nd Floor)',
-            'ASCENT': 'LHC C - Seminar Hall (Ground Floor)', 'AuDiSys': 'LHC C - Senate Hall (2nd Floor)',
-            //'SoCIeTY': 'LHC C - Senate Hall (2nd Floor)', 'APQN': 'LHC C - Senate Hall (2nd Floor)',
-            //'ASCENT': 'LHC C - Seminar Hall (Ground Floor)', 'AuDiSys': 'LHC C - Seminar Hall (Ground Floor)',
+            // 'SoCIeTY': 'LHC C - Seminar Hall (Ground Floor)', 'APQN': 'LHC C - Senate Hall (2nd Floor)',
+            // 'ASCENT': 'LHC C - Seminar Hall (Ground Floor)', 'AuDiSys': 'LHC C - Senate Hall (2nd Floor)',
+            'SoCIeTY': 'LHC C - Senate Hall (2nd Floor)', 'APQN': 'LHC C - Senate Hall (2nd Floor)',
+            'ASCENT': 'LHC C - Seminar Hall (Ground Floor)', 'AuDiSys': 'LHC C - Seminar Hall (Ground Floor)',
             'Session 1A': '', 'Session 1B': '',
             'Opening Ceremony': 'LHC C - Seminar Hall (Ground Floor)',
             'Manish Gupta': 'LHC C - Seminar Hall (Ground Floor)',
@@ -277,24 +277,23 @@
         };
         const DAYS = {
             1: [
-    ['08:30', '09:00', [['reg', 'Registration']]],
-    ['09:00', '11:00', [
-        ['workshop', 'NWDCN', '09:00 – 11:00', 'nwdcn'],
-        [['workshop', 'DAB-SN', '09:00 – 10:00', 'dabsn'],
-         ['workshop', 'MLBSS / SecDLT', '10:00 – 11:00', 'mlbss']]]],
-    ['11:00', '11:30', [TEA]],
-    ['11:30', '13:00', [['tutorial', 'Tutorial', 'Supervised Distributed Computing with a Byzantine Majority', 'tutorial-day-1']]],
-    ['13:00', '14:00', [LUNCH]],
-    ['14:00', '15:00', [['keynote', 'Kaushik Chowdhury', 'Ernest Cockrell, Jr. Memorial Chair in Engineering']]],
-    ['15:00', '16:30', [
-        ['workshop', 'SoCIeTY', '15:00 – 16:30', 'society'],
-        ['workshop', 'APQN', '15:00 – 16:30', 'apqn']]],
-    ['16:30', '17:00', [TEA]],
-    ['17:00', '19:30', [
-        [['workshop', 'SoCIeTY', '17:00 – 17:30', '', 'cont'],
-         ['workshop', 'ASCENT', '17:30 – 19:30', 'ascent']],
-        ['workshop', 'AuDiSys', '17:00 – 18:00', 'audisys']]]
-],
+                ['08:30', '09:00', [['reg', 'Registration']]],
+                ['09:00', '11:00', [
+                    ['workshop', 'NWDCN', '09:00 – 11:00', 'nwdcn'],
+                    [['workshop', 'DAB-SN / MLBSS / SecDLT', '09:00 – 10:10', 'mlbss'],
+                    ['workshop', 'APQN', '10:10 – 11:00', 'apqn']]]],
+                ['11:00', '11:30', [TEA]],
+                ['11:30', '13:00', [['tutorial', 'Tutorial', 'Supervised Distributed Computing with a Byzantine Majority', 'tutorial-day-1']]],
+                ['13:00', '14:00', [LUNCH]],
+                ['14:00', '15:00', [['keynote', 'Kaushik Chowdhury', 'Ernest Cockrell, Jr. Memorial Chair in Engineering']]],
+                ['15:00', '16:30', [
+                    [['workshop', 'AuDiSys', '15:00 – 16:00', 'audisys'],
+                    ['workshop', 'ASCENT', '16:00 – 16:30', 'ascent']],
+                    ['workshop', 'SoCIeTY', '15:00 – 16:30', 'society']]],
+                ['16:30', '17:00', [TEA]],
+                 ['17:00', '18:00', [['workshop', 'ASCENT', '17:00 – 18:00', '', 'cont'],
+                                    ['workshop','SoCIeTY', '17:00 – 17:30', '', 'cont']]],
+            ],
             2: [
                 ['08:30', '09:00', [['reg', 'Registration']]],
                 ['09:00', '10:30', S('1A', '1B')],
@@ -569,11 +568,12 @@
             ['8688','Efficient Patient-Conditioned Synthetic EEG Data Generation for Distributed Environments: A Waveform-Level Study of GAN and Diffusion Model']
         ]},
         
-        'DAB-SN': {title: 'Distributed AI and Blockchain for Secure CPS and Smart Networks', chair: 'TBD', papers: [
-            ['7380','Dynamic Trust Negotiation for Self-Sovereign Identity: A Deterministic Firewall Architecture for Zero-Trust Credential Disclosure'],
-            ['9661','Lightweight Multi-Agent Medical Coding System Using Google ADK and LLMs']
+        '': {title: '', chair: 'TBD', papers: [
+            
         ]},
-        'MLBSS / SecDLT': {title: 'Machine Learning and Blockchain for Secure Systems / Security and Privacy in Distributed Ledger-enabled Communication Networks', chair: 'TBD', papers: [
+        'DAB-SN / MLBSS / SecDLT': {title: 'Distributed AI and Blockchain for Secure CPS and Smart Networks / Machine Learning and Blockchain for Secure Systems / Security and Privacy in Distributed Ledger-enabled Communication Networks', chair: 'TBD', papers: [
+            ['7380','Dynamic Trust Negotiation for Self-Sovereign Identity: A Deterministic Firewall Architecture for Zero-Trust Credential Disclosure'],
+            ['9661','Lightweight Multi-Agent Medical Coding System Using Google ADK and LLMs'],
             ['2401','Keller–Segel Chemotaxis Modeling with PINNs: Methodology, Challenges, and Preliminary Results'],
             ['4392','EGCDS: Blockchain-Integrated Machine Unlearning Framework for Secure Citizen-Centric E-Governance Distribution Scheme'],
             ['6454','Not All Aggregation Strategies Suit Every Task: Warmup-Guided Bandit Selection for Non-IID Federated Learning'],
@@ -715,16 +715,16 @@
         const slot = x => Array.isArray(x[0])
             ? `<div class="sch-lane">${x.map(it => item(it)).join('')}</div>` : item(x);
 
-        //const U = 10;   // grid step in minutes; every workshop time must be a multiple of this
+        const U = 10;   // grid step in minutes; every workshop time must be a multiple of this
         const grid = (items, a, b) => {
             const start = mins(a);
             const cells = items.map((x, c) => (Array.isArray(x[0]) ? x : [x]).map(it => {
                 const [s, e] = it[2].split(' – ').map(mins);
-                return item(it, `grid-column:${c + 1};grid-row:${(s - start) / 30 + 1} / ${(e - start) / 30 + 1}`);
-                //return item(it, `grid-column:${c + 1};grid-row:${(s - start) / U + 1} / ${(e - start) / U + 1}`);
+                //return item(it, `grid-column:${c + 1};grid-row:${(s - start) / 30 + 1} / ${(e - start) / 30 + 1}`);
+                return item(it, `grid-column:${c + 1};grid-row:${(s - start) / U + 1} / ${(e - start) / U + 1}`);
             }).join('')).join('');
-            return `<div class="sch-slots sch-grid" style="--cols:${items.length};--rows:${(mins(b) - start) / 30}">${cells}</div>`;
-            //return `<div class="sch-slots sch-grid" style="--cols:${items.length};--rows:${(mins(b) - start) / U}">${cells}</div>`;
+            //return `<div class="sch-slots sch-grid" style="--cols:${items.length};--rows:${(mins(b) - start) / 30}">${cells}</div>`;
+            return `<div class="sch-slots sch-grid" style="--cols:${items.length};--rows:${(mins(b) - start) / U}">${cells}</div>`;
         };
 
         const row = ([a, b, items]) => {
