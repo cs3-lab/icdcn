@@ -249,31 +249,31 @@
         e.g. 'NWDCN': 'LHC – Room 201' or 'Kaushik Chowdhury': 'Main Auditorium'. */
         const VENUES = {
             'NWDCN': 'LHC C - Seminar Hall (Ground Floor)','DAB-SN / MLBSS / SecDLT': ' LHC C - Senate Hall (2nd Floor)',
-            // 'NWDCN': 'LHC C - Seminar Hall (Ground Floor)', 'DAB-SN': 'LHC C - Senate Hall (2nd Floor)', 'MLBSS / SecDLT': ' LHC C - Senate Hall (2nd Floor)',
             'Tutorial': 'LHC C - Seminar Hall (Ground Floor)',
-            'Kaushik Chowdhury': 'LHC C - Seminar Hall (Ground Floor)',
-            // 'SoCIeTY': 'LHC C - Seminar Hall (Ground Floor)', 'APQN': 'LHC C - Senate Hall (2nd Floor)',
-            // 'ASCENT': 'LHC C - Seminar Hall (Ground Floor)', 'AuDiSys': 'LHC C - Senate Hall (2nd Floor)',
+            'Kaushik Chowdhury, University of Texas at Austin, USA': 'LHC C - Seminar Hall (Ground Floor)',
             'SoCIeTY': 'LHC C - Senate Hall (2nd Floor)', 'APQN': 'LHC C - Senate Hall (2nd Floor)',
             'ASCENT': 'LHC C - Seminar Hall (Ground Floor)', 'AuDiSys': 'LHC C - Seminar Hall (Ground Floor)',
-            'Session 1A': '', 'Session 1B': '',
+            'Session 1A': 'LHC C - Senate Hall (2nd Floor)', 'Session 1B': 'LHC C - Seminar Hall (Ground Floor)',
             'Opening Ceremony': 'LHC C - Seminar Hall (Ground Floor)',
-            'Manish Gupta': 'LHC C - Seminar Hall (Ground Floor)',
-            'Poster / Demo / Doctoral Symposium': 'LHC C - Lobby (Ground Floor)',
-            'Session 2A': '', 'Session 2B': '',
+            'Manish Gupta, Google DeepMind, India': 'LHC C - Seminar Hall (Ground Floor)',
+            'Poster / Doctoral Symposium Lightning Talks': 'LHC C - Seminar Hall (Ground Floor)',
+            'Poster / Doctoral Symposium': 'LHC C - Lobby (Ground Floor)',
+            'Session 2A': 'LHC C - Senate Hall (2nd Floor)', 'Session 2B': 'LHC C - Seminar Hall (Ground Floor)',
             'Panel': 'LHC C - Seminar Hall (Ground Floor)',
             'Tech Talk': 'LHC C - Seminar Hall (Ground Floor)',
             'SC / OC Meeting': 'LHC C - Senate Hall (2nd Floor)',
-            'Session 3A': '', 'Session 3B': '',
-            'Valerie King': 'LHC C - Seminar Hall (Ground Floor)',
-            'Session 4A': '', 'Session 4B': '',
+            'Session 3A': 'LHC C - Senate Hall (2nd Floor)', 'Session 3B': 'LHC C - Seminar Hall (Ground Floor)',
+            'Valerie King, University of Victoria, Canada': 'LHC C - Seminar Hall (Ground Floor)',
+            'Session 4A': 'LHC C - Senate Hall (2nd Floor)', 'Session 4B': 'LHC C - Seminar Hall (Ground Floor)',
             'Session 5: Best Paper Candidates': 'LHC C - Seminar Hall (Ground Floor)',
             'Shivkumar Kalyanaraman': 'LHC C - Seminar Hall (Ground Floor)',
+            'Town Hall': 'LHC C - Seminar Hall (Ground Floor)',
             'ISDCN AGM': 'LHC C - Seminar Hall (Ground Floor)',
-            'Gopal Pandurangan': 'LHC C - Seminar Hall (Ground Floor)',
-            'Session 6A': '', 'Session 6B': '',
-            'Session 7A': '', 'Session 7B': '',
-            'Session 8A': '', 'Session 8B': ''
+            'Banquet Dinner': 'Le Sparrow Beach Resort, Panambur Beach',
+            'Gopal Pandurangan, University of Houston, USA': 'LHC C - Seminar Hall (Ground Floor)',
+            'Session 6A': 'LHC C - Senate Hall (2nd Floor)', 'Session 6B': 'LHC C - Seminar Hall (Ground Floor)',
+            'Session 7A': 'LHC C - Senate Hall (2nd Floor)', 'Session 7B': 'LHC C - Seminar Hall (Ground Floor)',
+            'Session 8A': 'LHC C - Senate Hall (2nd Floor)', 'Session 8B': 'LHC C - Seminar Hall (Ground Floor)'
         };
         const DAYS = {
             1: [
@@ -300,9 +300,9 @@
                 ['10:30', '11:00', [['ceremony', 'Opening Ceremony']]],
                 ['11:00', '11:30', [TEA]],
                 ['11:30', '12:30', [['keynote', 'Manish Gupta, Google DeepMind, India', 'ACM Fellow']]],
-                ['12:30', '13:00', [['poster', 'Doctoral and Poster Lightning Talks']]],
+                ['12:30', '13:00', [['poster', 'Poster / Doctoral Symposium Lightning Talks']]],
                 ['13:00', '14:00', [LUNCH]],
-                ['14:00', '15:00', [['poster', 'Poster / Demo / Doctoral Symposium']]],
+                ['14:00', '15:00', [['poster', 'Poster / Doctoral Symposium']]],
                 ['15:00', '16:30', S('2A', '2B')],
                 ['16:30', '17:00', [TEA]],
                 ['17:00', '18:00', [['panel', 'Panel', 'When Nodes Think: Agentic AI through the Lens of Distributed Computing and Networking', 'agenticai']]],
@@ -393,7 +393,7 @@
             '7013': "Sangita Dutta (Institute of Engineering and Management, University of Engineering and Management, Kolkata, India), Debasree Sen Gupta (Institute of Engineering and Management, University of Engineering and Management, Kolkata, India), Satyabrata Das Adhikari (Institute of Engineering and Management, University of Engineering and Management, Kolkata, India), Soumyadip Manna (Institute of Engineering and Management, University of Engineering and Management, Kolkata, India), Avik Kumar Das (Institute of Engineering and Management, University of Engineering and Management, Kolkata, India) and Apurba Nandi (Institute of Engineering and Management, University of Engineering and Management, Kolkata, India)",
             '7602': "Kajori Majumdar (Jadavpur University), Sarmistha Neogy (Jadavpur University) and Sayantani Saha (Maulana Abul Kalam Azad University Of Technology)",
             '8688': "Sneha Benny (Indian Institute of Information Technology, Kottayam) and Christina Terese Joseph (Indian Institute of Information Technology, Kottayam, India)",
-             '7380': "Naveen Kumar Reddy Lekireddy (TIFAC Core in Cyber Security, Amrita Vishwa Vidyapeetham Coimbatore), Sobin C. C. (TIFAC Core in Cyber Security, Amrita Vishwa Vidyapeetham Coimbatore) and Randhir Kumar (SRM University-AP, Amaravati, Andhra Pradesh)",
+            '7380': "Naveen Kumar Reddy Lekireddy (TIFAC Core in Cyber Security, Amrita Vishwa Vidyapeetham Coimbatore), Sobin C. C. (TIFAC Core in Cyber Security, Amrita Vishwa Vidyapeetham Coimbatore) and Randhir Kumar (SRM University-AP, Amaravati, Andhra Pradesh)",
             '9661': "Rajkumar Batchu (Amrita Vishwa Vidyapeetham), Krishna Prasanth Borra (Amrita Vishwa Vidyapeetham), Vaishnavi Rachaputi (Amrita Vishwa Vidyapeetham), Harshavardhan Yenreddy (Amrita Vishwa Vidyapeetham), Faraaz Hussai Shaik (Amrita Vishwa Vidyapeetham) and Rambabu Tangirala (Pyramid Consulting Inc.)",
             '2401': "Divya Jatav (ABV-IIITM Gwalior), Anuwedita Singh (ABV-IIITM Gwalior) and Yashwant Singh Patel (ABV-IIITM Gwalior)",
             '4392': "Saksharika Mohapatra (Department of Computer Science and Engineering, SRM University-AP, Amaravati 522 240, Andhra Pradesh, India), Randhir Kumar (Department of Computer Science and Engineering, SRM University-AP, Amaravati 522 240, Andhra Pradesh, India) and Hema Kumar Yarnagula (Department of Computer Science and Engineering, SRM University-AP, Amaravati 522 240, Andhra Pradesh, India)",
@@ -411,7 +411,7 @@
             '0103':	"Bala Venkateswarlu Isunuri (SRM university -AP Amaravathi), Bhaskara Santhosh Egala (SRM university -AP Amaravathi) and Jagadeesh Kakarla (Indian Institute of Information Technology, Design and Manufacturing, Kancheepuram)",
             '3272':	"Zarna Solanki (BITS Pilani), Ashutosh Bhatia (BITS Pilani) and Sainath Bitragunta (BITS Pilani)",
             '3547':	"Nisha Kumari Barsha (Independent)",	
-             '7176':	"Pronaya Bhattacharya (Amity University Kolkata), Pushan Kumar Dutta (Amity University Kolkata), Thippa Reddy Gadekallu (Lovely Professional University), Kwok Tai Chui (Hong Kong Metropolitan University Hong Kong, Hong Kong SAR, China), Mu-Yen Chen (National Cheng Kung University Tainan, Taiwan) and Brij B. Gupta (Department of Computer Science and Information Engineering, Asia University, Taichung, 413, Taiwan)",
+            '7176':	"Pronaya Bhattacharya (Amity University Kolkata), Pushan Kumar Dutta (Amity University Kolkata), Thippa Reddy Gadekallu (Lovely Professional University), Kwok Tai Chui (Hong Kong Metropolitan University Hong Kong, Hong Kong SAR, China), Mu-Yen Chen (National Cheng Kung University Tainan, Taiwan) and Brij B. Gupta (Department of Computer Science and Information Engineering, Asia University, Taichung, 413, Taiwan)",
             '8113':	"Bodhisatwa Mazumdar (Department of CSE, Indian Institute of Technology Indore, Indore, Madhya Pradesh, India) and Komma Pranitha (Department of CSE, Indian Institute of Technology Indore, Indore, Madhya Pradesh, India)",
             '0982':	"Mahady Hasan Rayhan (University of Missouri Columbia), Vani Seth (University of Missouri Columbia), Ashish Pandey (University Of Missouri Columbia), Pari Hirenkumar Patel (University of Missouri Columbia), Upasana Roy (University of Missouri Columbia), Sanjit Subhash (University of Missouri Columbia) and Prasad Calyam (University of Missouri)",
             '3305':	"Debolina Chowdhury (National Institute of Technology, Durgapur), Jagan G (National Institute of Technology Durgapur), Suman Samui (National Institute of Technology Durgapur) and Sujoy Saha (National Institute of Technology Durgapur)",
@@ -425,7 +425,20 @@
             '4016':	"Utkarsh Shukla (Motilal Nehru National Institute of Technology Allahabad, Prayagraj) and Shailendra Shukla (Motilal Nehru National Institute of Technology Allahabad, Prayagraj)",
             '4344':	"Saha Alam (IIIT Guwahati) and Nilotpal Chakraborty (IIIT Guwahati)",
             '4436':	"Rajesh Yelchuri (SRM university -AP Amaravathi), Bhaskara Santhosh Egala (SRM university -AP Amaravathi) and Jagadeesh Kakarla (Indian Institute of Information Technology, Design and Manufacturing, Kancheepuram)",
-            '4848':	"Yasasvitha Koganti (Institute of Infrastructure, Technology, Research And Management (IITRAM) Ahmedabad, India), Ramnarayan Yadav (Institute of Infrastructure, Technology, Research And Management (IITRAM) Ahmedabad, India) and Qin Xin (Faculty of Science and Technology University of the Faroe Islands)"
+            '4848':	"Yasasvitha Koganti (Institute of Infrastructure, Technology, Research And Management (IITRAM) Ahmedabad, India), Ramnarayan Yadav (Institute of Infrastructure, Technology, Research And Management (IITRAM) Ahmedabad, India) and Qin Xin (Faculty of Science and Technology University of the Faroe Islands)",
+            '0322': "Gourab Das (Indian Institute of Information Technology Dharwad, Karnataka, India), Bodhisattwa Baidya (Ramakrishna Mission Vidyamandira, Belur Math, Howrah, West Bengal, India) and Ayan Mondal (Indian Institute of Technology Indore, Madhya Pradesh, India)",
+            '0345': "Sushmita Panda (Indian Institute of Information Technology Guwahati, Assam, India), Satyaki Roy (The University of Alabama in Huntsville, USA) and Krishnandu Hazra (Indian Institute of Information Technology Guwahati, Assam, India)",
+            '1066': "Tejus Chandrashekar (Paroscale), Sudarsan Sivakumar (Paroscale) and Paul Nowoczynski (Niova)",
+            '2510': "Shruti Padmanabha (National Institute of Technology Karnataka, Surathkal, India), Moulya D M (National Institute of Technology Karnataka, Surathkal, India) and Saumya Hegde (National Institute of Technology Karnataka, Surathkal, India)",
+            '6326': "Harsha Varun Marisetty (BITS Pilani, Hyderabad Campus) and Manik Gupta (BITS Pilani, Hyderabad Campus)",
+            '6899': "Priya Mukherjee (Indian Institute of Engineering Science and Technology, Shibpur), Chandan Giri (Indian Institute of Engineering Science and Technology, Shibpur) and Surajit Kumar Roy (Indian Institute of Engineering Science and Technology, Shibpur)",
+            '0992': "Akanksha Dwivedi (IIT Jodhpur) and Dip Sankar Banerjee (Indian Institute of Technology Jodhpur, Rajasthan, India)",
+            '1429': "Brati Mondal (Jadavpur University), Pritam Goswami (Sister Nivedita University), Avisek Sharma (Jadavpur University) and Buddhadeb Sau (Jadavpur University)",
+            '1490': "Himani Himani (Dhirubhai Ambani University (formerly DA-IICT)), Supantha Pandit (Dhirubhai Ambani University (formerly DA-IICT)) and Vora Viraj (Dhirubhai Ambani University)",
+            '1743': "Avisek Sharma (Jadavpur University), Satakshi Ghosh (Sister Nivedita University), Pritam Goswami (Sister Nivedita University) and Buddhadeb Sau (Jadavpur University)",
+            '1936': "Yashi Rastogi (IIT Hyderabad), Chryssis Georgiou (University of Cyprus), Sathya Peri (Indian Institute of Technology Hyderabad) and Manaswini Piduguralla (Indian Institute of Technology Hyderabad)",
+            '2242': "Saksharika Mohapatra (SRM University-AP, Amaravati, Andhra Pradesh, India), Randhir Kumar (SRM University-AP, Amaravati, Andhra Pradesh, India) and Hema Kumar Yarnagula (SRM University-AP, Amaravati, Andhra Pradesh, India)",
+            '3590': "Abdhisuta Dash (SRM University-AP) and Sambit Kumar Mishra (SRM University-AP)",
         };
 
          const PANELS = {
@@ -568,8 +581,20 @@
             ['8688','Efficient Patient-Conditioned Synthetic EEG Data Generation for Distributed Environments: A Waveform-Level Study of GAN and Diffusion Model']
         ]},
         
-        '': {title: '', chair: 'TBD', papers: [
-            
+        'Poster / Doctoral Symposium': { title: 'Poster / Doctoral Symposium', chair: 'TBD', note: 'Please prepare your poster in <b>A0 size</b>, <b>portrait orientation preferred</b>, with the <b>ICDCN logo</b> on it.', papers: [
+            ['0322','PRISM: Continuous Semantic Fidelity-Aware UAV Scheduling for Heterogeneous IoT Networks','P'],
+            ['0345','Towards the Hidden Predictors of Opinion Evolution in Social Networks through Influence, Bias, and Potency','P'],
+            ['1066','Eventual Verification: Deterministic Fast Forward Progress in Raft-Based Systems','P'],
+            ['2510','Confidence-Guided Fuzzy Refinement of Uncertain Samples in Malicious DoH Traffic Detection','P'],
+            ['6326','QBuff: Label-Distribution-Aware, Buffer-Scaled Aggregation for Semi-Asynchronous Federated Learning','P'],
+            ['6899','AIGNN: Adaptive Artificial Immune Graph Neural Network for Dynamic Trust Prediction in Social IoT','P'],
+            ['0992','Parallel Subgraph Matching on Consistent Graph Snapshots','D'],
+            ['1429','Arbitrary Pattern Formation and Distance-<i>k</i>-Dispersion on Circular Domain','D'],
+            ['1490','Dispersion of Mobile Robots in Rings and Grids Using Beep Communication','D'],
+            ['1743','Pattern Formations with Varied Visibility and Computational Powers of Robot Swarm Models on Discrete Domain','D'],
+            ['1936','Toward Byzantine-Resilient Shared Objects in the GPU-Inspired Shared-Memory Model','D'],
+            ['2242','A Trust-Aware Fractional Ownership Model for Shared Multi-Organization Infrastructure in E-Governance','D'],
+            ['3590','DynaProp: Consistent Lifecycle Management of Time-Bounded Property Rights over a Permissioned Ledger and Encrypted Cloud Storage','D']
         ]},
         'DAB-SN / MLBSS / SecDLT': {title: 'Distributed AI and Blockchain for Secure CPS and Smart Networks / Machine Learning and Blockchain for Secure Systems / Security and Privacy in Distributed Ledger-enabled Communication Networks', chair: 'TBD', papers: [
             ['7380','Dynamic Trust Negotiation for Self-Sovereign Identity: A Deterministic Firewall Architecture for Zero-Trust Credential Disclosure'],
@@ -680,9 +705,10 @@
             ['0760','FedQKD: Federated Learning for Distributed Attack Detection in Quantum Key Distribution Networks','F']]},
         
         };
+        SESSIONS['Poster / Doctoral Symposium Lightning Talks'] = {...SESSIONS['Poster / Doctoral Symposium'], title: 'Lightning Talks · Posters and Doctoral Symposium', note: '<b>Lightning talks:</b> each paper has <b>2 minutes</b> to present.'};
         /* ---------- rendering (no need to edit below) ---------- */
         const LABEL = { keynote: 'Keynote', session: 'Technical Session', workshop: 'Workshop', plenary: 'Plenary Talk'};
-        const KIND = { F: ['Full', 'full'], S: ['Short', 'short'] };   // anything else gets no tag
+        const KIND = { F: ['Full', 'full'], S: ['Short', 'short'], P: ['Poster', 'poster'], D: ['Doctoral', 'doctoral'] };   // anything else gets no tag
         const mins = t => { const [h, m] = t.split(':'); return h * 60 + +m; };
         const item = ([t, name, note, id, cont], style) => {
         const s = SESSIONS[name], p = PANELS[id];
@@ -804,6 +830,7 @@
                 /* Session chairs hidden for now. To show them, uncomment the 'chair' lines in SESSIONS and this line:*/
                 (s.chair ? `<p class="sch-chair">Session Chair: ${s.chair}</p>` : '') + 
                 (s.papers.some(p => PRESENTERS[p[0]]) ? `<p class="sch-pres-note"><span class="sch-presenter">Highlighted</span> indicates presenting author</p>` : '') +
+                (s.note ? `<div class="sch-note"><i class="fas fa-circle-info"></i><p>${s.note}</p></div>` : '') +
                 `<ol class="sch-papers">` + s.papers.map(([id, title, k]) =>
                 `<li>${KIND[k] ? `<span class="sch-tag ${KIND[k][1]}">${KIND[k][0]}</span>` : '<span class="sch-tag ws">Workshop</span>'}` +
                 `<div><b>${title}</b>` +

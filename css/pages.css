@@ -5929,3 +5929,11 @@ body:has(.sch-dialog[open]) { overflow: hidden; }
 .sch-install[hidden], .sch-install-tip[hidden] { display: none; }
 .sch-install-tip { font-size: .8rem; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: .6rem .9rem; margin: -.25rem 0 1rem; }
 .sch-grid { grid-template-rows: repeat(var(--rows), minmax(1.2rem, auto)); }  was minmax(3.5rem, auto)
+
+.sch-tag { min-width: 64px; }     /* was 48px; "Doctoral" is wider than "Full" */
+.sch-tag.poster   { background: #fce7f3; color: #9d174d; }
+.sch-tag.doctoral { background: #ede9fe; color: #5b21b6; }
+
+.sch-note { display: flex; gap: .6rem; align-items: flex-start; margin: .9rem 1.5rem 0; padding: .7rem .95rem; background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #1e40af; border-radius: 10px; font-size: .85rem; line-height: 1.6; color: #1e3a8a; }
+.sch-note i { margin-top: .2rem; color: #1e40af; }
+.sch-note p { margin: 0; }
