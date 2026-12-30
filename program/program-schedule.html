@@ -107,15 +107,6 @@
 
     <main class="cfp-main">
         <div class="cfp-container sch-container">
-
-            <div class="visa-alert">
-                <div class="visa-alert-icon"><i class="fas fa-circle-info"></i></div>
-                <div class="visa-alert-text">
-                    <strong>Tentative schedule.</strong> Session timings and parallel-track
-                    assignments may change. Please check back before you travel.
-                </div>
-            </div>
-
             <div class="sch-top">
                 <span class="sch-tz"><i class="fas fa-clock"></i> All times in IST (UTC+5:30)</span>
                 <div class="sch-downloads">
@@ -275,6 +266,16 @@
             'Session 7A': 'LHC C - Senate Hall (2nd Floor)', 'Session 7B': 'LHC C - Seminar Hall (Ground Floor)',
             'Session 8A': 'LHC C - Senate Hall (2nd Floor)', 'Session 8B': 'LHC C - Seminar Hall (Ground Floor)'
         };
+        const MAPS = {
+            'Banquet Dinner': 'https://www.google.com/maps/search/?api=1&query=Le+Sparrow+Beach+Resort+Panambur+Beach+Mangaluru'
+        };
+        const venueHTML = name => {
+            const v = VENUES[name];
+            if (!v) return '';
+            return MAPS[name]
+                ? `<a href="${MAPS[name]}" target="_blank" rel="noopener" class="sch-venue-link" title="Open in Google Maps"><i class="fas fa-location-dot"></i> ${v} <i class="fas fa-arrow-up-right-from-square"></i></a>`
+                : `<i class="fas fa-location-dot"></i> ${v}`;
+        };
         const DAYS = {
             1: [
                 ['08:30', '09:00', [['reg', 'Registration']]],
@@ -393,7 +394,6 @@
             '7013': "Sangita Dutta (Institute of Engineering and Management, University of Engineering and Management, Kolkata, India), Debasree Sen Gupta (Institute of Engineering and Management, University of Engineering and Management, Kolkata, India), Satyabrata Das Adhikari (Institute of Engineering and Management, University of Engineering and Management, Kolkata, India), Soumyadip Manna (Institute of Engineering and Management, University of Engineering and Management, Kolkata, India), Avik Kumar Das (Institute of Engineering and Management, University of Engineering and Management, Kolkata, India) and Apurba Nandi (Institute of Engineering and Management, University of Engineering and Management, Kolkata, India)",
             '7602': "Kajori Majumdar (Jadavpur University), Sarmistha Neogy (Jadavpur University) and Sayantani Saha (Maulana Abul Kalam Azad University Of Technology)",
             '8688': "Sneha Benny (Indian Institute of Information Technology, Kottayam) and Christina Terese Joseph (Indian Institute of Information Technology, Kottayam, India)",
-            '7380': "Naveen Kumar Reddy Lekireddy (TIFAC Core in Cyber Security, Amrita Vishwa Vidyapeetham Coimbatore), Sobin C. C. (TIFAC Core in Cyber Security, Amrita Vishwa Vidyapeetham Coimbatore) and Randhir Kumar (SRM University-AP, Amaravati, Andhra Pradesh)",
             '9661': "Rajkumar Batchu (Amrita Vishwa Vidyapeetham), Krishna Prasanth Borra (Amrita Vishwa Vidyapeetham), Vaishnavi Rachaputi (Amrita Vishwa Vidyapeetham), Harshavardhan Yenreddy (Amrita Vishwa Vidyapeetham), Faraaz Hussai Shaik (Amrita Vishwa Vidyapeetham) and Rambabu Tangirala (Pyramid Consulting Inc.)",
             '2401': "Divya Jatav (ABV-IIITM Gwalior), Anuwedita Singh (ABV-IIITM Gwalior) and Yashwant Singh Patel (ABV-IIITM Gwalior)",
             '4392': "Saksharika Mohapatra (Department of Computer Science and Engineering, SRM University-AP, Amaravati 522 240, Andhra Pradesh, India), Randhir Kumar (Department of Computer Science and Engineering, SRM University-AP, Amaravati 522 240, Andhra Pradesh, India) and Hema Kumar Yarnagula (Department of Computer Science and Engineering, SRM University-AP, Amaravati 522 240, Andhra Pradesh, India)",
@@ -416,7 +416,6 @@
             '0982':	"Mahady Hasan Rayhan (University of Missouri Columbia), Vani Seth (University of Missouri Columbia), Ashish Pandey (University Of Missouri Columbia), Pari Hirenkumar Patel (University of Missouri Columbia), Upasana Roy (University of Missouri Columbia), Sanjit Subhash (University of Missouri Columbia) and Prasad Calyam (University of Missouri)",
             '3305':	"Debolina Chowdhury (National Institute of Technology, Durgapur), Jagan G (National Institute of Technology Durgapur), Suman Samui (National Institute of Technology Durgapur) and Sujoy Saha (National Institute of Technology Durgapur)",
             '3709':	"Ananya Pandey (National Institute of Technology, Raipur), Chittaranjan Swain (ABV-IIITM, Gwalior), Jitendra Kumar Rout (National Institute of Technology, Raipur) and Deepak Singh (National Institute of Technology, Raipur)",
-            '4025':	"Nagesh Walchatwar (Ericsson Research, India) and Ajay Kattepur (Ericsson Research, India)",
             '4476':	"Gowry Sailaja Vuravakonda (Indian Institute of Technology Bhilai)",
             '5899':	"Sreelakshmi P (Indian Institute of Information Technology,Kottayam) and John Paul Martin (Indian Institute of Information Technology,Kottayam)",
             '6782':	"Sedar Olmez (Fujitsu Research of Europe) and Chitti Srinivasa Phani (Fujitsu Research of Europe)",
@@ -526,11 +525,11 @@
         /* PRESENTING AUTHOR per paper. Type the name exactly as it appears in AUTHORS,*/
         const PRESENTERS = {
             '1281':'Namrata Namrata','1623':'Meenu Rani Dey','3924':'Utkalika Satapathy','4317':'','7013':'Satyabrata Das Adhikari','7602':'Kajori Majumdar','8688':'Sneha Benny',
-            '7380':'Naveen Kumar Reddy Lekireddy','9661':'Krishna Prasanth Borra',
+            '9661':'Krishna Prasanth Borra',
             '2401': 'Yashwant Singh Patel', '4392': 'Saksharika Mohapatra', '6454': 'Rakesh Matam', '8166':'', '6190':'Adithya Gaddam',
             '1636': 'Arpita Mondal', '5692': 'Nourin Khan', '6011': 'Meenaxi Raikar', '7765': 'Sougata Sen', '7844': 'Tannu Shree', '8265': 'Subha Barai', '8923': 'Ch A S Murty ', '9769': 'Mousumi Saha',
             '0103': 'Bala Venkateswarlu Isunuri', '3272': 'Zarna Solanki', '3547': 'Nisha Kumari Barsha', '7176': 'Kwok Tai Chui', '8113': 'Bodhisatwa Mazumdar',
-            '0982': 'Ashish Pandey', '3305': 'Jagan G', '3709': 'Ananya Pandey', '4025': 'Ajay Kattepur', '4476': 'Gowry Sailaja Vuravakonda', '5899': 'Sreelakshmi P', '6782': 'Sedar Olmez', '8532': 'Tom Kurian',
+            '0982': 'Ashish Pandey', '3305': 'Jagan G', '3709': 'Ananya Pandey', '4476': 'Gowry Sailaja Vuravakonda', '5899': 'Sreelakshmi P', '6782': 'Sedar Olmez', '8532': 'Tom Kurian',
             '3067': 'Ajay Pratap', '4016': 'Utkarsh Shukla', '4344': 'Saha Alam', '4436': 'Bhaskara Santhosh Egala', '4848': 'Koganti Yasasvitha',
             '1668':'Akanksha Dwivedi', '7864':'Nithin Salevemula', '5694':'', '4592':'', '6292':'Jayson Boubin', '4873':'Sandip Chakraborty', '9856':'Amartya Sen',
             '7509':'', '8477':'Khaled Jawhar', '6778':'Joseph Briones', '8466':'Rohit Kumar', '0004':'Alakesh Kalita', '9837':'Alakesh Kalita', '5697':'Alakesh Kalita',
@@ -597,7 +596,6 @@
             ['3590','DynaProp: Consistent Lifecycle Management of Time-Bounded Property Rights over a Permissioned Ledger and Encrypted Cloud Storage','D']
         ]},
         'DAB-SN / MLBSS / SecDLT': {title: 'Distributed AI and Blockchain for Secure CPS and Smart Networks / Machine Learning and Blockchain for Secure Systems / Security and Privacy in Distributed Ledger-enabled Communication Networks', chair: 'TBD', papers: [
-            ['7380','Dynamic Trust Negotiation for Self-Sovereign Identity: A Deterministic Firewall Architecture for Zero-Trust Credential Disclosure'],
             ['9661','Lightweight Multi-Agent Medical Coding System Using Google ADK and LLMs'],
             ['2401','Keller–Segel Chemotaxis Modeling with PINNs: Methodology, Challenges, and Preliminary Results'],
             ['4392','EGCDS: Blockchain-Integrated Machine Unlearning Framework for Secure Citizen-Centric E-Governance Distribution Scheme'],
@@ -626,7 +624,6 @@
             ['0982','SciWeaver: Context-Driven Dependency-Aware Multi-Agent Orchestration for Trustworthy Research'],
             ['3305','Beyond the Model: Why TinyML Acoustic Classifiers Fail On‑Device? and How to Fix the Pipeline'],
             ['3709','HEO: Heuristic-based Efficient Computational Offloading in Mobile Edge Computing'],
-            ['4025','Drift-Aware Lifecycle Management with Agentic Model Selection for Small Language Models (SLMs)'],
             ['4476','AMIL: Adaptive Model Integrity Learning for Turning Free Riders into Con-Riders in Non-IID Federated Learning'],
             ['5899','Reliable Intent Reuse in Edge Semantic Caches: Thresholds, Risk, and Verification'],
             ['6782','Graph-Driven Workflow Orchestration Across Heterogeneous Distributed Infrastructure'],
@@ -733,7 +730,8 @@
                     </span>
                 </div>
             ` : '') +
-            (VENUES[name] ? `<span class="sch-venue"><i class="fas fa-location-dot"></i> ${VENUES[name]}</span>` : '') +
+            // (VENUES[name] ? `<span class="sch-venue"><i class="fas fa-location-dot"></i> ${VENUES[name]}</span>` : '') +
+            (VENUES[name] ? `<span class="sch-venue">${venueHTML(name)}</span>` : '') +
             (s ? `<em>View ${s.papers.length} papers</em>` : p ? `<em>View panelists</em>` : '') + (t === 'tutorial' && id ? `<a class="sch-more" href="tutorials.html#${id}">Find details →</a>` : '') +`</div>`;
     };
 
@@ -823,7 +821,8 @@
                         other && other + (full || short ? ' other' : ' papers')].filter(Boolean).join(' · ');
             dlg.innerHTML =
                 `<div class="sch-dlg-head"><div><small>${when}</small><h3>${name}</h3><p>${s.title}</p>` +
-                (VENUES[name] ? `<p class="sch-venue"><i class="fas fa-location-dot"></i> ${VENUES[name]}</p>` : '') +
+                // (VENUES[name] ? `<p class="sch-venue"><i class="fas fa-location-dot"></i> ${VENUES[name]}</p>` : '') +
+                (VENUES[name] ? `<p class="sch-venue">${venueHTML(name)}</p>` : '') +
                 `<span class="sch-dlg-count">${count}</span></div>` +
 
                 `<button class="sch-dlg-x" aria-label="Close">&times;</button></div>` +
